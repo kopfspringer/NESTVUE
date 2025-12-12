@@ -1,0 +1,2234 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<layout xmlns="http://lucom.com/lip/3.2/form/layout" xmlns:design="http://lucom.com/lip/3.2/form/design-extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+		http://lucom.com/lip/3.2/form/layout layout.xsd
+		http://lucom.com/lip/3.2/form/design-extension design-extension.xsd">
+	<editable xsi:type="ScriptCondition">
+		<body><![CDATA[=isProposalEditable("master_bonus",$status.value);]]></body>
+	</editable>
+	<styleclass id="lipDisplayNone"/>
+	<styleclass id="lipFormControlText"/>
+	<styleclass id="lipH1"/>
+	<styleclass id="lipH1Red"/>
+	<styleclass id="lipH1Center"/>
+	<styleclass id="lipH2"/>
+	<styleclass id="lipH2Mt2"/>
+	<styleclass id="lipH2Center" base="lipH2"/>
+	<styleclass id="lipH2Mb2"/>
+	<styleclass id="lipH3"/>
+	<styleclass id="lipH3Mt2"/>
+	<styleclass id="lipH3Center"/>
+	<styleclass id="lipH3Black"/>
+	<styleclass id="lipH3BlackNormal"/>
+	<styleclass id="lipHiddenLookup"/>
+	<styleclass id="lipHR"/>
+	<styleclass id="charCounterCommentField"/>
+	<styleclass id="lipInfoLabel"/>
+	<styleclass id="lipInfoNote"/>
+	<styleclass id="lipInlineLink"/>
+	<styleclass id="lipLabel"/>
+	<styleclass id="lipLabelBold"/>
+	<styleclass id="lipLabelHTML"/>
+	<styleclass id="lipLabelTooltip"/>
+	<styleclass id="lipLabelList"/>
+	<styleclass id="lipLabelCenter"/>
+	<styleclass id="lipLabelCenterWP"/>
+	<styleclass id="lipLabelRight"/>
+	<styleclass id="lipLabelLink"/>
+	<styleclass id="lipLabelRedMP">
+		<style attribute="color">red</style>
+	</styleclass>
+	<styleclass id="lipGroupAddLink"/>
+	<styleclass id="lipGroupRemoveLink"/>
+	<styleclass id="lipSpacer"/>
+	<styleclass id="lipText"/>
+	<styleclass id="lipTextMb0"/>
+	<styleclass id="lipTextSmall"/>
+	<styleclass id="lipTextBlock"/>
+	<styleclass id="btnIconDelete"/>
+	<styleclass id="removeButton"/>
+	<styleclass id="addButton"/>
+	<styleclass id="lipDownloadButton"/>
+	<styleclass id="jsRadioButtonno"/>
+	<styleclass id="jsRadioButtonnok"/>
+	<styleclass id="jsRadioButtonok"/>
+	<styleclass id="jsRadioButtonyes"/>
+	<styleclass id="lookupButton"/>
+	<styleclass id="lipGroupButtonAdd"/>
+	<styleclass id="lipGroupButtonRemove"/>
+	<styleclass id="lipQuickstartBack"/>
+	<styleclass id="lipQuickstartForward"/>
+	<styleclass id="lipAttachmentLabel"/>
+	<styleclass id="lipAttachmentLabelInfoTooltip"/>
+	<styleclass id="primary"/>
+	<styleclass id="primaryAuto"/>
+	<styleclass id="secondary"/>
+	<styleclass id="secondaryAuto"/>
+	<styleclass id="uploadbox"/>
+	<styleclass id="lipAlertError">
+		<style attribute="background-color">#f44336</style>
+		<style attribute="color">white</style>
+		<style attribute="margin-bottom">15px</style>
+		<style attribute="padding-bottom">20px</style>
+		<style attribute="padding-left">20px</style>
+		<style attribute="padding-right">20px</style>
+		<style attribute="padding-top">20px</style>
+	</styleclass>
+	<styleclass id="Default"/>
+	<styleclass id="lipAttLabel"/>
+	<styleclass id="inputRow"/>
+	<styleclass id="checkButtonIcon"/>
+	<param name="proxstepper">true</param>
+	<param name="hideHeader">true</param>
+	<param name="responsiveMode">true</param>
+	<param name=".design.sequence">1</param>
+	<page id="form" width="210" height="297" default-unit="mm">
+		<design:grid>
+			<design:enabled>true</design:enabled>
+			<design:width>1.00000000</design:width>
+			<design:height>1.00000000</design:height>
+			<design:show-every-x>1</design:show-every-x>
+			<design:show-every-y>1</design:show-every-y>
+			<design:margin-left>0.00000000</design:margin-left>
+			<design:margin-right>0.00000000</design:margin-right>
+			<design:margin-top>0.00000000</design:margin-top>
+			<design:margin-bottom>0.00000000</design:margin-bottom>
+		</design:grid>
+		<design:tab-horz>7</design:tab-horz>
+		<design:tab-horz>10</design:tab-horz>
+		<design:tab-horz>100</design:tab-horz>
+		<design:tab-horz>113</design:tab-horz>
+		<design:tab-horz>200</design:tab-horz>
+		<design:tab-vert>591.94</design:tab-vert>
+		<title>form</title>
+		<visible/>
+		<printable/>
+		<header>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_developers_fill_form" height="6.72">
+				<visible/>
+				<printable/>
+				<editable invert="true"/>
+				<param name="stepperGroup">proposal_stepper</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_fill_form">
+					<visible/>
+					<printable/>
+					<location width="69" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipInlineLink</styleclass>
+					<event-handler event="onClick">*fillProposal();</event-handler>
+					<title>Formular Ausfüllen (Nur Für Entwickler Sichtbar)</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="header_logo" height="22">
+				<visible/>
+				<printable/>
+				<editable invert="true"/>
+				<param name="stepperGroup">proposal_stepper</param>
+				<param name="scroll.enable">false</param>
+				<control href="/overlays/esf-foerderlogos.jpg" xsi:type="Image" id="esf_logo">
+					<visible/>
+					<printable/>
+					<location width="210" height="22" x="0" y="0" z-order="1"/>
+					<styleclass>Default</styleclass>
+					<param name="responsive.alignment">center</param>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_segment_proposal_master_bonus_header_proposal_deleted_alert" height="7">
+				<visible xsi:type="ElementCondition" operation="filled">
+					<source-path>/default/@deleted_at</source-path>
+				</visible>
+				<printable/>
+				<editable invert="true"/>
+				<param name="stepperGroup">proposal_stepper</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_header_proposal_deleted_alert">
+					<visible/>
+					<printable/>
+					<location width="193" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipAlertError</styleclass>
+					<title>${param:i18n.header_proposal_deleted_alert}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_caseNumber_measureName" height="13">
+				<visible/>
+				<printable/>
+				<editable invert="true"/>
+				<param name="stepperGroup">proposal_stepper</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_header_case_number">
+					<visible/>
+					<printable/>
+					<location width="135" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH3BlackNormal</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<title>${param:i18n.case_number}: ${value:case_number}</title>
+				</control>
+				<control xsi:type="Label" id="lb_header_funding_program">
+					<visible/>
+					<printable/>
+					<location width="135" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>lipH3BlackNormal</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<title>${param:i18n.funding_program}: ${value:measure_name}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_header_line" height="7">
+				<visible/>
+				<printable/>
+				<editable invert="true"/>
+				<param name="stepperGroup">proposal_stepper</param>
+				<param name="scroll.enable">false</param>
+				<control lineWidth="0.1" dashType="solid" lineColor="RGB(0,0,0)" xsi:type="Line" id="Line">
+					<visible/>
+					<printable/>
+					<location width="200" height="0" x="4" y="3" z-order="1"/>
+					<styleclass>Default</styleclass>
+					<param name=".background">true</param>
+				</control>
+			</block>
+		</header>
+		<body>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_general_information2" height="7">
+				<visible/>
+				<printable/>
+				<editable invert="true"/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_general_information_page1" height="15">
+				<visible invert="true"/>
+				<printable invert="true"/>
+				<editable invert="true"/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control lineColor="RGB(0,0,255)" fillColor="transparent" xsi:type="Box" id="Box3">
+					<visible/>
+					<printable/>
+					<location width="91" height="11" x="50" y="2" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name=".background">true</param>
+					<frame right="0.3" bottom="0.3" left="0.3" top="0.3"/>
+					<corners top-left="0.1" top-right="0.1" bottom-right="0.1" bottom-left="0.1"/>
+				</control>
+				<control xsi:type="Label" id="general_information_page1">
+					<visible/>
+					<printable/>
+					<location width="84" height="5" x="54" y="5" z-order="1"/>
+					<title>Seite 1 - Allgemeine Daten</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_header" height="7">
+				<visible/>
+				<printable/>
+				<editable invert="true"/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_general_information_header_proposal">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH1Center</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h1</param>
+					<title>${param:i18n.general_information_header_master_bonus}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_general_information_applicant_title" height="13">
+				<visible/>
+				<printable/>
+				<editable invert="true"/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_general_information_header">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h2</param>
+					<title>${param:i18n.general_information_person_master_bonus}</title>
+				</control>
+				<control xsi:type="Label" id="lb_general_information_applicant_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>lipH3Mt2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<title>${param:i18n.applicant_title_master_bonus}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_general_information_applicant_title2" height="7">
+				<visible/>
+				<printable/>
+				<editable invert="true"/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_lastname_info_note">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipInfoNote</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<param name="title.html.fallback">${param:i18n.lastname_info_note}</param>
+					<title>${param:i18n.lastname_info_note}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_salutation" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="styleClass">flex-direction-row</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="applicant_title" xsi:type="Label" id="lb_applicant_title">
+					<visible/>
+					<printable/>
+					<location width="48" height="5" x="109" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.title}</title>
+				</control>
+				<control xsi:type="Text" id="applicant_title">
+					<visible/>
+					<printable/>
+					<location width="40" height="5" x="159" y="1" z-order="2"/>
+					<param name="useStandardSelectBox">true</param>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@applicant_title"/>
+					<format xsi:type="NumberFormat">
+						<decimal-point>,</decimal-point>
+					</format>
+					<validation/>
+					<select xsi:type="SimpleSelect" mode="keyValue" auto-complete="false" case-sensitive="false" show-id="false" filterOnInput="false">
+						<active/>
+						<query>
+							<value-binding path="/ABK_GP_AKADEMISCHER_TITEL/@bezeichnung"/>
+							<id-binding path="/ABK_GP_AKADEMISCHER_TITEL/@id"/>
+						</query>
+						<mandatory invert="true"/>
+					</select>
+				</control>
+				<control xsi:type="Text" id="applicant_salutation">
+					<visible/>
+					<printable/>
+					<location width="40" height="5" x="67" y="1" z-order="3"/>
+					<styleclass>Default</styleclass>
+					<param name="useStandardSelectBox">true</param>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@applicant_salutation"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+					<select xsi:type="SimpleSelect" mode="keyValue" auto-complete="false" case-sensitive="false" show-id="false" sort-items="false" filterOnInput="false">
+						<active/>
+						<query>
+							<value-binding path="/gender/@gender"/>
+							<id-binding path="/gender/@id_gender"/>
+						</query>
+						<mandatory invert="true"/>
+					</select>
+				</control>
+				<control labelFor="applicant_salutation" xsi:type="Label" id="lb_applicant_salutation">
+					<visible/>
+					<printable/>
+					<location width="59" height="5" x="7" y="1" z-order="4"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.gender}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_first_lastName" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="styleClass">flex-direction-row</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="applicant_first_name" xsi:type="Label" id="lb_applicant_first_name">
+					<visible/>
+					<printable/>
+					<location width="59" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.first_name}</title>
+				</control>
+				<control xsi:type="Text" id="applicant_first_name">
+					<visible/>
+					<printable/>
+					<location width="40" height="5" x="67" y="1" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@applicant_first_name"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+				</control>
+				<control labelFor="applicant_last_name" xsi:type="Label" id="lb_applicant_last_name">
+					<visible/>
+					<printable/>
+					<location width="48" height="5" x="109" y="1" z-order="3"/>
+					<styleclass>lipLabel</styleclass>
+					<param name="tooltip.openType">focus</param>
+					<title>${param:i18n.last_name}</title>
+				</control>
+				<control xsi:type="Text" id="applicant_last_name">
+					<visible/>
+					<printable/>
+					<location width="40" height="5" x="159" y="1" z-order="4"/>
+					<styleclass>Default</styleclass>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@applicant_last_name"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_applicant_birthday" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="styleClass">flex-direction-row</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="applicant_birthday" xsi:type="Label" id="lb_applicant_birthday">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.birthday}</title>
+				</control>
+				<control xsi:type="Text" id="applicant_birthday">
+					<visible/>
+					<printable/>
+					<location width="48" height="5" x="109" y="1" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<event-handler event="onChange">*prox.handleChange(this);</event-handler>
+					<param name="HTMLEditor">false</param>
+					<param name="datePicker">true</param>
+					<param name="datePicker.endDate">today</param>
+					<binding path="/default/@applicant_birthday"/>
+					<format xsi:type="DateFormat">
+						<mask>dd.MM.yyyy</mask>
+						<auto-complete>true</auto-complete>
+						<accept-relative>false</accept-relative>
+						<century-border>30</century-border>
+					</format>
+					<validation/>
+					<mandatory/>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_applicant_street" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="styleClass">flex-direction-row</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="applicant_street" xsi:type="Label" id="lb_applicant_street">
+					<visible/>
+					<printable/>
+					<location width="59" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.street}</title>
+				</control>
+				<control xsi:type="Text" id="applicant_street">
+					<visible/>
+					<printable/>
+					<location width="40" height="5" x="67" y="1" z-order="2"/>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@applicant_street"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+				</control>
+				<control labelFor="applicant_house_number" xsi:type="Label" id="lb_applicant_house_number">
+					<visible/>
+					<printable/>
+					<location width="48" height="5" x="109" y="1" z-order="3"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.applicant_home_number}</title>
+				</control>
+				<control xsi:type="Text" id="applicant_house_number">
+					<visible/>
+					<printable/>
+					<location width="40" height="5" x="159" y="1" z-order="4"/>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@applicant_house_number"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_applicant_postalcode_city" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="styleClass">flex-direction-row</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="applicant_postal_code" xsi:type="Label" id="lb_applicant_postal_code">
+					<visible/>
+					<printable/>
+					<location width="59" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabelTooltip</styleclass>
+					<title>${param:i18n.postcode_long}</title>
+				</control>
+				<control notifyOnChange="true" xsi:type="Text" id="applicant_postal_code">
+					<visible/>
+					<printable/>
+					<location width="40" height="5" x="67" y="1" z-order="2"/>
+					<event-handler event="onChange">*prox.getCity(this);</event-handler>
+					<param name="lookup.prompt">${param:i18n.plz_orga_lookup_prompt}</param>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@applicant_postal_code"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+					<select xsi:type="LookupSelect" use-matchcode="true">
+						<active/>
+						<item>
+							<binding path="@postcode"/>
+						</item>
+						<item>
+							<binding path="@municipality_name"/>
+						</item>
+						<mandatory/>
+					</select>
+				</control>
+				<control labelFor="applicant_city" xsi:type="Label" id="lb_applicant_city">
+					<visible/>
+					<printable/>
+					<location width="48" height="5" x="109" y="1" z-order="3"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.city}</title>
+				</control>
+				<control xsi:type="Text" id="applicant_city">
+					<visible/>
+					<printable/>
+					<location width="40" height="5" x="159" y="1" z-order="4"/>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@applicant_city"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<editable invert="true"/>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_applicant_mail" height="19">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="Space_email_info_note">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control xsi:type="Label" id="Space_email_info_note2">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control xsi:type="Label" id="lb_email_info_note">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="13" z-order="3"/>
+					<styleclass>lipInfoNote</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<param name="title.html.fallback">${param:i18n.email_info_note}</param>
+					<title>${param:i18n.email_info_note}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_applicant_phone_number" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="styleClass">flex-direction-row</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="applicant_email" xsi:type="Label" id="lb_applicant_email">
+					<visible/>
+					<printable/>
+					<location width="59" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.email}</title>
+				</control>
+				<control xsi:type="Text" id="applicant_email">
+					<visible/>
+					<printable/>
+					<location width="40" height="5" x="67" y="1" z-order="2"/>
+					<event-handler event="onChange">*prox.handleChange(this);</event-handler>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@contact_mail"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+				</control>
+				<control labelFor="applicant_phone_number" xsi:type="Label" id="lb_applicant_phone_number">
+					<visible/>
+					<printable/>
+					<location width="48" height="5" x="109" y="1" z-order="3"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.phone_number}</title>
+				</control>
+				<control xsi:type="Text" id="applicant_phone_number">
+					<visible/>
+					<printable/>
+					<location width="40" height="5" x="159" y="1" z-order="4"/>
+					<event-handler event="onChange">*prox.handleChange(this);</event-handler>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@applicant_phone_number"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_applicant_phone_number2" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="styleClass">flex-direction-row</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_chamber_certificate_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH3Mt2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<title>${param:i18n.chamber_certificate_title}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_applicant_chambers_of_crafts" height="14">
+				<binding path="/REQUEST_PROPOSAL_MASTER_BONUS"/>
+				<visible/>
+				<printable/>
+				<editable/>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="id_chamber" xsi:type="Label" id="lb_chamber_name">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.chamber_name}</title>
+				</control>
+				<control notifyOnChange="true" xsi:type="Text" id="id_chamber">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="useStandardSelectBox">true</param>
+					<param name="HTMLEditor">false</param>
+					<binding path="/REQUEST_PROPOSAL_MASTER_BONUS/@id_chamber"/>
+					<format xsi:type="NumberFormat">
+						<decimal-point>,</decimal-point>
+					</format>
+					<validation/>
+					<mandatory/>
+					<select xsi:type="SimpleSelect" mode="keyValue" auto-complete="false" case-sensitive="false" show-id="false" filterOnInput="false">
+						<active/>
+						<query>
+							<value-binding path="/lookup_abk_mp_handwerkskammer/@bezeichnung"/>
+							<id-binding path="/lookup_abk_mp_handwerkskammer/@id"/>
+						</query>
+						<mandatory invert="true"/>
+					</select>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_applicant_chambers_of_crafts_outside_NRW" height="13">
+				<binding path="/REQUEST_PROPOSAL_MASTER_BONUS"/>
+				<visible xsi:type="CompoundCondition" operation="and">
+					<condition xsi:type="ElementCondition" operation="filled">
+						<source-path>/REQUEST_PROPOSAL_MASTER_BONUS/@id_chamber</source-path>
+					</condition>
+					<condition xsi:type="ElementCondition" operation="equals">
+						<source-path>/REQUEST_PROPOSAL_MASTER_BONUS/@id_chamber</source-path>
+						<fixed-value>8</fixed-value>
+					</condition>
+				</visible>
+				<printable/>
+				<editable/>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="chamber_name_outside_NRW" xsi:type="Label" id="lb_chamber_name_outside_NRW">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.chamber_name_outside_NRW}</title>
+				</control>
+				<control xsi:type="Text" id="chamber_name_outside_NRW">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="HTMLEditor">false</param>
+					<binding path="/REQUEST_PROPOSAL_MASTER_BONUS/@chamber_name_outside_NRW"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_applicant_master_certificate" height="13">
+				<binding path="/REQUEST_PROPOSAL_MASTER_BONUS"/>
+				<visible/>
+				<printable/>
+				<editable/>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="certificate_name" xsi:type="Label" id="lb_certificate_name">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.certificate_name}</title>
+				</control>
+				<control notifyOnChange="true" xsi:type="Text" id="certificate_name">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="HTMLEditor">false</param>
+					<binding path="/REQUEST_PROPOSAL_MASTER_BONUS/@certificate_name"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+					<select xsi:type="LookupSelect" use-matchcode="true" match-current-value="true">
+						<active/>
+						<item>
+							<binding path="@bezeichnung"/>
+						</item>
+						<mandatory/>
+					</select>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_bank_header" height="19">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_bank_details_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH3Mt2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<title>${param:i18n.bank_details_title_master_bonus}</title>
+				</control>
+				<control xsi:type="Label" id="Space_bank_details_info_note">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control xsi:type="Label" id="lb_bank_details_info_note">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="13" z-order="3"/>
+					<styleclass>lipInfoNote</styleclass>
+					<title>${param:i18n.master_bonus_bank_info_note}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_bank_name" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="bank_name" xsi:type="Label" id="lb_bank_name">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.master_bonus_bank_name}</title>
+				</control>
+				<control xsi:type="Text" id="bank_name">
+					<visible/>
+					<printable/>
+					<location width="48" height="5" x="109" y="1" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@bank_name"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_bank_account_owner" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="bank_account_owner" xsi:type="Label" id="lb_bank_account_owner">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.bank_account_owner}</title>
+				</control>
+				<control xsi:type="Text" id="bank_account_owner">
+					<visible/>
+					<printable/>
+					<location width="48" height="5" x="109" y="1" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@bank_account_owner"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_iban" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="styleClass">flex-direction-row</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="iban" xsi:type="Label" id="lb_iban">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.master_bonus_bank_iban}</title>
+				</control>
+				<control xsi:type="Text" id="iban">
+					<visible/>
+					<printable/>
+					<location width="48" height="5" x="109" y="1" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<event-handler event="onChange">*prox.handleChange(this);</event-handler>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@iban"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_page2" height="13">
+				<visible invert="true"/>
+				<printable invert="true"/>
+				<editable invert="true"/>
+				<param name="stepperGroup">proposer</param>
+				<param name="scroll.enable">false</param>
+				<control lineColor="RGB(0,0,255)" fillColor="transparent" xsi:type="Box" id="Box">
+					<visible/>
+					<printable/>
+					<location width="91" height="11" x="50" y="1" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name=".background">true</param>
+					<frame right="0.3" bottom="0.3" left="0.3" top="0.3"/>
+					<corners top-left="0.1" top-right="0.1" bottom-right="0.1" bottom-left="0.1"/>
+				</control>
+				<control xsi:type="Label" id="proposer_page2">
+					<visible/>
+					<printable/>
+					<location width="84" height="5" x="54" y="4" z-order="1"/>
+					<title>Seite 2 - Zuwendungsvorausetzungen</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_mandatory_header" height="13">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_attachments_mandatory_header">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h2</param>
+					<title>${param:i18n.attachments_header_master_bonus}</title>
+				</control>
+				<control xsi:type="Label" id="Space_attachments_mandatory_header_1">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_mandatory_rendering" height="7">
+				<visible xsi:type="ScriptCondition">
+					<body><![CDATA[=prox.requestForm.attachmentsVisible();]]></body>
+				</visible>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control notifyOnChange="true" xsi:type="Checkbox" id="renderAttachments">
+					<visible/>
+					<printable/>
+					<location width="5" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipDisplayNone</styleclass>
+					<binding path="/default/@renderAttachments"/>
+					<format xsi:type="BooleanFormat">
+						<true-representation>true</true-representation>
+						<false-representation>false</false-representation>
+					</format>
+					<validation/>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_mandatory_type_107" height="19">
+				<binding path="/request_attachment"/>
+				<visible xsi:type="CompoundCondition" operation="and">
+					<condition xsi:type="ScriptCondition">
+						<body><![CDATA[=prox.requestForm.attachmentsVisible();]]></body>
+					</condition>
+					<condition xsi:type="ScriptCondition">
+						<body><![CDATA[=!prox.requestForm.otherAttachment(this);]]></body>
+					</condition>
+					<condition xsi:type="RefCondition" name="AttsMandatory"/>
+					<condition invert="true" xsi:type="ElementCondition" operation="equals">
+						<source-path>/request_attachment/@attachment_type</source-path>
+						<fixed-value>52</fixed-value>
+					</condition>
+				</visible>
+				<printable/>
+				<editable/>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="styleClass">attachment_description</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="Space_mandatory_attachment_type_107_master_craftsman_certificate1">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control labelFor="other_description" xsi:type="Label" id="lb_mandatory_attachment_type_107_master_craftsman_certificate_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>lipH3Mt2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<title>${value:type_description}</title>
+				</control>
+				<control xsi:type="Label" id="lb_attachments.tooltip.master_craftsman_certificate_tooltip">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="13" z-order="3"/>
+					<styleclass>lipInfoNote</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<param name="title.html.fallback">${param:i18n.attachments.tooltip.master_craftsman_certificate}</param>
+					<title>html:${param:i18n.attachments.tooltip.master_craftsman_certificate}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_mandatory_uploadbox2" height="25">
+				<binding path="/REQUEST_PROPOSAL_MASTER_BONUS"/>
+				<visible/>
+				<printable/>
+				<editable/>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="certificate_date" xsi:type="Label" id="lb_certificate_date">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.certificate_date_master_bonus}</title>
+				</control>
+				<control notifyOnChange="true" xsi:type="Text" id="certificate_date">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="HTMLEditor">false</param>
+					<param name="datePicker">true</param>
+					<param name="datePicker.endDate">today</param>
+					<binding path="/REQUEST_PROPOSAL_MASTER_BONUS/@certificate_date"/>
+					<format xsi:type="DateFormat">
+						<mask>dd.MM.yyyy</mask>
+						<auto-complete>true</auto-complete>
+						<accept-relative>false</accept-relative>
+						<century-border>30</century-border>
+					</format>
+					<validation/>
+					<mandatory/>
+				</control>
+				<control xsi:type="Label" id="Space_proposal_master_bonus_attachments_mandatory_certificate_date">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="13" z-order="3"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control xsi:type="Label" id="Space_proposal_master_bonus_attachments_mandatory_certificate_date2">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="19" z-order="4"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_mandatory_uploadbox3" height="10">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_mandatory_download_template" height="13">
+				<binding path="/request_attachment"/>
+				<visible xsi:type="CompoundCondition" operation="and">
+					<condition xsi:type="ScriptCondition">
+						<body><![CDATA[=prox.requestForm.attachmentsVisible();]]></body>
+					</condition>
+					<condition xsi:type="ElementCondition" operation="filled">
+						<source-path>/request_attachment/@template_download</source-path>
+					</condition>
+					<condition xsi:type="CompoundCondition" operation="or">
+						<condition xsi:type="RefCondition" name="AttsMandatory"/>
+					</condition>
+				</visible>
+				<printable/>
+				<editable/>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="download_template">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabelLink</styleclass>
+					<title>html:${value:template_download}</title>
+				</control>
+				<control xsi:type="Label" id="Space_proposal_master_bonus_attachments_mandatory_download_template">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_mandatory_download_remove" height="8">
+				<binding path="/request_attachment"/>
+				<visible xsi:type="CompoundCondition" operation="and">
+					<condition xsi:type="RefCondition" name="AttsMandatory"/>
+					<condition xsi:type="ScriptCondition">
+						<body><![CDATA[=prox.requestForm.attachmentUploaded(this);]]></body>
+					</condition>
+				</visible>
+				<printable/>
+				<editable/>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="styleClass">attachment_file_data</param>
+				<param name="scroll.enable">false</param>
+				<control multiline="true" max-lines="0" xsi:type="Text" id="download">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipText</styleclass>
+					<param name="HTMLEditor">true</param>
+					<binding path="/request_attachment/@download"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<editable invert="true"/>
+				</control>
+				<control action="run:removeAttachment" ajaxRequest="true" xsi:type="Button" id="bt_removeAttachment">
+					<visible xsi:type="CompoundCondition" operation="and">
+						<condition xsi:type="ScriptCondition">
+							<body><![CDATA[=prox.requestForm.attachmentDeletable(this);]]></body>
+						</condition>
+						<condition invert="true" xsi:type="ElementCondition" operation="filled">
+							<source-path>/request_attachment/@id_request_workflow</source-path>
+						</condition>
+						<condition xsi:type="RefCondition" name="AttsMandatory"/>
+					</visible>
+					<printable/>
+					<location width="40" height="6" x="111" y="1" z-order="2"/>
+					<styleclass>lipDownloadButton</styleclass>
+					<title>bt_removeAttachment</title>
+					<action-param name="iPath">${iPath:id_request_attachment}</action-param>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_mandatory_uploadbox" height="20">
+				<binding path="/request_attachment"/>
+				<visible xsi:type="CompoundCondition" operation="and">
+					<condition xsi:type="CompoundCondition" operation="and">
+						<condition invert="true" xsi:type="RefCondition" name="attachment_replicated"/>
+						<condition xsi:type="ScriptCondition">
+							<body><![CDATA[=prox.requestForm.attachmentsVisible();]]></body>
+						</condition>
+						<condition xsi:type="ScriptCondition">
+							<body><![CDATA[=!prox.requestForm.attachmentUploaded(this);]]></body>
+						</condition>
+						<condition xsi:type="RefCondition" name="AttsMandatory"/>
+					</condition>
+				</visible>
+				<printable/>
+				<editable/>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="styleClass">attachment_uploadbox</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="Space_proposal_master_bonus_attachments_mandatory_uploadbox_note">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control xsi:type="Label" id="lb_uploadbox_note">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${value:upload_note}</title>
+				</control>
+				<control notifyOnChange="true" xsi:type="Text" id="uploadbox">
+					<visible/>
+					<printable/>
+					<location width="100" height="6" x="7" y="13" z-order="3"/>
+					<styleclass>uploadbox</styleclass>
+					<param name="implementation">modules/lip/upload/UploadControl/UploadControl</param>
+					<param name="uploadControl.param.attachmentDomain">request_attachment</param>
+					<param name="uploadControl.param.closeProgressOnFinish">true</param>
+					<param name="HTMLEditor">false</param>
+					<binding path="/request_attachment/@uploadbox"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory/>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_mandatory_chamber_certificate_headquarter_radioButton" height="31">
+				<binding path="/REQUEST_PROPOSAL_MASTER_BONUS"/>
+				<visible/>
+				<printable/>
+				<editable/>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_chamber_certificate_headquarter_radioButton_fieldset_open">
+					<visible/>
+					<printable/>
+					<location width="100" height="23" x="7" y="1" z-order="1"/>
+					<styleclass>lipText</styleclass>
+					<param name="type">fieldset</param>
+					<param name="fieldset.usage">open</param>
+					<param name="fieldset.showLegend">true</param>
+					<param name="labelForCheckGroup">headquarter</param>
+					<title>${param:i18n.master_bonus_chamber_certificate_headquarter_checkbox}</title>
+				</control>
+				<control notifyOnChange="true" xsi:type="Checkbox" id="chamber_certificate_headquarter_yes">
+					<visible/>
+					<printable/>
+					<location width="28" height="10" x="7" y="12" z-order="2"/>
+					<styleclass>jsRadioButtonyes</styleclass>
+					<param name="checkGroup">headquarter</param>
+					<param name="checkValue">true</param>
+					<binding path="/REQUEST_PROPOSAL_MASTER_BONUS/@chamber_certificate_headquarter"/>
+					<format xsi:type="BooleanFormat">
+						<true-representation>true</true-representation>
+						<false-representation>false</false-representation>
+					</format>
+					<validation/>
+				</control>
+				<control notifyOnChange="true" xsi:type="Checkbox" id="chamber_certificate_headquarter_no">
+					<visible/>
+					<printable/>
+					<location width="28" height="10" x="45" y="12" z-order="3"/>
+					<styleclass>jsRadioButtonno</styleclass>
+					<param name="checkGroup">headquarter</param>
+					<param name="checkValue">false</param>
+					<binding path="/REQUEST_PROPOSAL_MASTER_BONUS/@chamber_certificate_headquarter"/>
+					<format xsi:type="BooleanFormat">
+						<true-representation>true</true-representation>
+						<false-representation>false</false-representation>
+					</format>
+					<validation/>
+				</control>
+				<control xsi:type="Label" id="lb_chamber_certificate_headquarter_radioButton_fieldset_close">
+					<visible/>
+					<printable/>
+					<location width="7" height="5" x="100" y="25" z-order="4"/>
+					<styleclass>lipLabel</styleclass>
+					<param name="type">fieldset</param>
+					<param name="fieldset.usage">close</param>
+					<title>lb_chamber_certificate_headquarter_radioButton_fieldset_close</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_mandatory_chamber_certificate_headquarter_radioButton2" height="7">
+				<visible xsi:type="ElementCondition" operation="equals">
+					<source-path>/default/@chamber_certificate_headquarter_in_nrw</source-path>
+					<fixed-value>false</fixed-value>
+				</visible>
+				<editable/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_chamber_certificate_headquarter_not_in_nrw">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabelRedMP</styleclass>
+					<title>${param:i18n.chamber_certificate_headquarter_not_in_nrw}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_other_optional_attachments" height="10">
+				<visible invert="true"/>
+				<printable invert="true"/>
+				<editable invert="true"/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control lineColor="RGB(0,0,255)" fillColor="transparent" xsi:type="Box" id="Box_optional">
+					<visible/>
+					<printable/>
+					<location width="82" height="7" x="55" y="1" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name=".background">true</param>
+					<frame right="0.3" bottom="0.3" left="0.3" top="0.3"/>
+					<corners top-left="0.1" top-right="0.1" bottom-right="0.1" bottom-left="0.1"/>
+				</control>
+				<control xsi:type="Label" id="Sonstige_Anlage">
+					<visible/>
+					<printable/>
+					<location width="73" height="5" x="60" y="2" z-order="1"/>
+					<title>Seite 2-1 - Sonstige Anlage</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_sonstige_Anlagen_header" height="7">
+				<visible/>
+				<printable invert="true"/>
+				<editable invert="true"/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_attachments_optional_other_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH3Mt2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<title>${param:i18n.attachments_optional_other_title_master_bonus}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_optional_attachment_type_description_label" height="19">
+				<binding path="/request_attachment"/>
+				<visible xsi:type="CompoundCondition" operation="and">
+					<condition xsi:type="ScriptCondition">
+						<body><![CDATA[=!prox.requestForm.otherAttachment(this);]]></body>
+					</condition>
+					<condition xsi:type="RefCondition" name="AttOther"/>
+				</visible>
+				<printable/>
+				<editable/>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="styleClass">attachment_description</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="Space_between_optional_other_header_and_optional_other_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control xsi:type="Label" id="lb_optional_attachment_type_other">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>lipAttachmentLabelInfoTooltip</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<param name="icon">information-outline</param>
+					<param name="icon.pos">rightInline</param>
+					<param name="icon.styleclass">ButtonIcon</param>
+					<param name="icon.action">javascript:void(0)</param>
+					<param name="icon.action.title">${value:tooltip}</param>
+					<title>${value:type_description}</title>
+				</control>
+				<control xsi:type="Label" id="Space_between_optional_other_header_and_optional_other_title2">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="13" z-order="3"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_optional_template_download_link" height="13">
+				<binding path="/request_attachment"/>
+				<visible xsi:type="CompoundCondition" operation="and">
+					<condition xsi:type="ScriptCondition">
+						<body><![CDATA[=prox.requestForm.attachmentsVisible();]]></body>
+					</condition>
+					<condition xsi:type="ElementCondition" operation="filled">
+						<source-path>/request_attachment/@template_download</source-path>
+					</condition>
+					<condition xsi:type="RefCondition" name="AttOther"/>
+				</visible>
+				<printable/>
+				<editable/>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="download_template">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabelLink</styleclass>
+					<title>html:${value:template_download}</title>
+				</control>
+				<control xsi:type="Label" id="Space_attachments_optional_template_download_link">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_optional_other_discription" height="19">
+				<binding path="/request_attachment"/>
+				<visible xsi:type="CompoundCondition" operation="and">
+					<condition xsi:type="ScriptCondition">
+						<body><![CDATA[=prox.requestForm.otherAttachment(this);]]></body>
+					</condition>
+					<condition xsi:type="ScriptCondition">
+						<body><![CDATA[=prox.requestForm.attachmentsVisible();]]></body>
+					</condition>
+					<condition xsi:type="RefCondition" name="AttOther"/>
+				</visible>
+				<printable/>
+				<editable xsi:type="CompoundCondition" operation="or">
+					<condition xsi:type="CompoundCondition" operation="and">
+						<condition xsi:type="RefCondition" name="instance_type_external"/>
+						<condition invert="true" xsi:type="RefCondition" name="attachment_replicated"/>
+					</condition>
+					<condition xsi:type="RefCondition" name="instance_type_internal"/>
+				</editable>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_attachments_optional_other_type_0">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${value:type_description}</title>
+				</control>
+				<control placeholder="${param:i18n.attachment_other_placeholder}" xsi:type="Text" id="other_description">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<param name="HTMLEditor">false</param>
+					<binding path="/request_attachment/@description"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<mandatory xsi:type="ScriptCondition">
+						<body><![CDATA[if (typeof this.row.elements.attachment_type === "undefined") {
+                        return false;}
+                     return this.row.elements.attachment_type.value == 0 && this.row.getAttachments("request_attachment").length > 0;]]></body>
+					</mandatory>
+				</control>
+				<control xsi:type="Label" id="Space_attachments_optional_other_description">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="13" z-order="3"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_optional_other_download_remove_button" height="8">
+				<binding path="/request_attachment"/>
+				<visible xsi:type="CompoundCondition" operation="or">
+					<condition xsi:type="CompoundCondition" operation="and">
+						<condition xsi:type="RefCondition" name="instance_type_external"/>
+						<condition invert="true" xsi:type="RefCondition" name="attachment_replicated"/>
+						<condition xsi:type="ScriptCondition">
+							<body><![CDATA[=prox.requestForm.attachmentsVisible();]]></body>
+						</condition>
+						<condition xsi:type="ScriptCondition">
+							<body><![CDATA[=prox.requestForm.attachmentUploaded(this);]]></body>
+						</condition>
+						<condition xsi:type="RefCondition" name="AttOther"/>
+					</condition>
+					<condition xsi:type="CompoundCondition" operation="and">
+						<condition xsi:type="RefCondition" name="instance_type_internal"/>
+						<condition xsi:type="ScriptCondition">
+							<body><![CDATA[=prox.requestForm.attachmentUploaded(this);]]></body>
+						</condition>
+						<condition xsi:type="RefCondition" name="AttOther"/>
+					</condition>
+				</visible>
+				<printable/>
+				<editable/>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="styleClass">attachment_file_data</param>
+				<param name="scroll.enable">false</param>
+				<control multiline="true" max-lines="0" xsi:type="Text" id="download">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipText</styleclass>
+					<param name="HTMLEditor">true</param>
+					<binding path="/request_attachment/@download"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+					<editable invert="true"/>
+				</control>
+				<control action="run:removeAttachment" ajaxRequest="true" xsi:type="Button" id="bt_removeAttachment">
+					<visible xsi:type="CompoundCondition" operation="and">
+						<condition xsi:type="ScriptCondition">
+							<body><![CDATA[=prox.requestForm.attachmentDeletable(this);]]></body>
+						</condition>
+						<condition invert="true" xsi:type="ElementCondition" operation="filled">
+							<source-path>/request_attachment/@id_request_workflow</source-path>
+						</condition>
+					</visible>
+					<printable/>
+					<location width="40" height="6" x="111" y="1" z-order="2"/>
+					<styleclass>lipDownloadButton</styleclass>
+					<title>bt_removeAttachment</title>
+					<action-param name="iPath">${iPath:id_request_attachment}</action-param>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_attachments_optional_other_uploadbox" height="14">
+				<binding path="/request_attachment"/>
+				<visible xsi:type="CompoundCondition" operation="and">
+					<condition xsi:type="CompoundCondition" operation="and">
+						<condition invert="true" xsi:type="RefCondition" name="attachment_replicated"/>
+						<condition xsi:type="ScriptCondition">
+							<body><![CDATA[=prox.requestForm.attachmentsVisible();]]></body>
+						</condition>
+						<condition xsi:type="ScriptCondition">
+							<body><![CDATA[=!prox.requestForm.attachmentUploaded(this);]]></body>
+						</condition>
+						<condition xsi:type="RefCondition" name="AttOther"/>
+					</condition>
+				</visible>
+				<printable/>
+				<editable/>
+				<addInstance invert="true"/>
+				<removeInstance invert="true"/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="styleClass">attachment_uploadbox</param>
+				<param name="scroll.enable">false</param>
+				<control notifyOnChange="true" xsi:type="Text" id="uploadbox">
+					<visible/>
+					<printable/>
+					<location width="100" height="6" x="7" y="7" z-order="1"/>
+					<styleclass>uploadbox</styleclass>
+					<param name="implementation">modules/lip/upload/UploadControl/UploadControl</param>
+					<param name="uploadControl.param.attachmentDomain">request_attachment</param>
+					<param name="uploadControl.param.closeProgressOnFinish">true</param>
+					<param name="HTMLEditor">false</param>
+					<binding path="/request_attachment/@uploadbox"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+				</control>
+				<control xsi:type="Label" id="lb_attachments_optional_other_uploadbox">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="2"/>
+					<styleclass>lipText</styleclass>
+					<help>
+						<tooltip>${value:tooltip}</tooltip>
+					</help>
+					<title>${value:type_description} bitte hier ausgefüllt hochladen.</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="space_segment_proposal_master_bonus_other_notes_Space" height="9">
+				<visible invert="true"/>
+				<printable invert="true"/>
+				<editable invert="true"/>
+				<param name="stepperGroup">general_information_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control lineColor="RGB(0,0,255)" fillColor="transparent" xsi:type="Box" id="Box_optional">
+					<visible/>
+					<printable/>
+					<location width="82" height="7" x="55" y="1" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name=".background">true</param>
+					<frame right="0.3" bottom="0.3" left="0.3" top="0.3"/>
+					<corners top-left="0.1" top-right="0.1" bottom-right="0.1" bottom-left="0.1"/>
+				</control>
+				<control xsi:type="Label" id="Weitere_Anmerkungen">
+					<visible/>
+					<printable/>
+					<location width="73" height="5" x="60" y="2" z-order="1"/>
+					<title>Seite 2-2 - Weitere Anmerkungen</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_other_notes" height="13">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_other_notes_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH3Mt2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h2</param>
+					<title>${param:i18n.other_notes_title_master_bonus}</title>
+				</control>
+				<control xsi:type="Label" id="Space_other_notes_header">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_other_note_title" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_other_notes_subline_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipText</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<title>${param:i18n.other_notes_subline}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_other_notes_input" height="13">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="further_remarks" xsi:type="Label" id="lb_further_remarks">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.other_notes_label}</title>
+				</control>
+				<control multiline="true" max-lines="10" xsi:type="Text" id="further_remarks">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="showInputCounter">true</param>
+					<param name="HTMLEditor">false</param>
+					<binding path="/default/@further_remarks"/>
+					<format xsi:type="StringFormat">
+						<case-conversion>none</case-conversion>
+						<trim-mode>none</trim-mode>
+					</format>
+					<validation/>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_page3" height="13">
+				<visible invert="true"/>
+				<printable invert="true"/>
+				<editable invert="true"/>
+				<param name="stepperGroup">attachments_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control lineColor="RGB(0,0,255)" fillColor="transparent" xsi:type="Box" id="Box9">
+					<visible/>
+					<printable/>
+					<location width="91" height="11" x="49" y="1" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name=".background">true</param>
+					<frame right="0.3" bottom="0.3" left="0.3" top="0.3"/>
+					<corners top-left="0.1" top-right="0.1" bottom-right="0.1" bottom-left="0.1"/>
+				</control>
+				<control xsi:type="Label" id="donation_Zuwendung">
+					<visible/>
+					<printable/>
+					<location width="84" height="5" x="53" y="4" z-order="1"/>
+					<title>Seite 3 - Zuwendung</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_page5" height="13">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">donation_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_calculation_of_donation_header">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h2</param>
+					<title>${param:i18n.segment_donation_header_master_bonus}</title>
+				</control>
+				<control xsi:type="Label" id="lb_calculation_of_donation_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>lipH3Mt2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<title>${param:i18n.calculation_of_donation_title_master_bonus}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_donation_calculation_value3" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">donation_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_calculation_of_donation_sub">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipText</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h2</param>
+					<title>${param:i18n.calculation_of_donation_sub_mb}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_donation_calculation_value2" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">donation_master_bonus</param>
+				<param name="styleClass">flex-direction-row segmentTableHeader</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_description_master_bonus_money">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabelCenter</styleclass>
+					<title>${param:i18n.description}</title>
+				</control>
+				<control xsi:type="Label" id="lb_amount_master_bonus_money">
+					<visible/>
+					<printable/>
+					<location width="40" height="5" x="110" y="1" z-order="2"/>
+					<styleclass>lipLabelCenterWP</styleclass>
+					<title>${param:i18n.amount}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_donation_description_master_bonus_money_requested_funding_value" height="6.44">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">donation_master_bonus</param>
+				<param name="styleClass">flex-direction-row segmentTableRow</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_description_master_bonus_money_requested_funding">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabelCenter</styleclass>
+					<param name=".dynamicHeight">true</param>
+					<title>${param:i18n.requested_funding_MP}</title>
+				</control>
+				<control xsi:type="Label" id="lb_1500">
+					<visible/>
+					<printable/>
+					<location width="40" height="5" x="110" y="1" z-order="2"/>
+					<styleclass>lipLabelCenter</styleclass>
+					<title>2.500,00 €</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="Space_segment_proposal_master_bonus_donation_master_bonus_money" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">donation_master_bonus</param>
+				<param name="styleClass">lipTextSmall</param>
+				<param name="scroll.enable">false</param>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_donation_request_funding_check_title" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">donation_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_request_funding_check_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH3Mt2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<title>${param:i18n.request_funding_check_title_master_bonus}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_donation_calculation_check" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">donation_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control labelFor="request_funding_check" xsi:type="Label" id="lb_request_funding_check">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.request_funding_check}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_donation_proof_of_use_title" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">donation_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_proof_of_use_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH3Mt2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<title>${param:i18n.proof_of_use_title_master_bonus}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_donation_proof_of_use_text" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">donation_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_proof_of_use_text">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.proof_of_use_text_mb}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_page4" height="13">
+				<visible invert="true"/>
+				<editable invert="true"/>
+				<param name="stepperGroup">explanation_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control lineColor="RGB(0,0,255)" fillColor="transparent" xsi:type="Box" id="Box10">
+					<visible/>
+					<printable/>
+					<location width="91" height="11" x="49" y="1" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name=".background">true</param>
+					<frame right="0.3" bottom="0.3" left="0.3" top="0.3"/>
+					<corners top-left="0.1" top-right="0.1" bottom-right="0.1" bottom-left="0.1"/>
+				</control>
+				<control xsi:type="Label" id="explanation">
+					<visible/>
+					<printable/>
+					<location width="84" height="5" x="53" y="4" z-order="1"/>
+					<title>Seite 4 - Erklärungen</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_finish_request_header" height="13">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">explanation_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_explanation_header_master_bonus">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h2</param>
+					<title>${param:i18n.explanation_header_master_bonus}</title>
+				</control>
+				<control xsi:type="Label" id="lb_explanation_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>lipH3Mt2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<title>${param:i18n.explanation_title_master_bonus}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_finish_request_decleration_text" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">explanation_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_finish_request_explanation">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.finish_request_explanation_MP}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_finish_request6" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">explanation_master_bonus</param>
+				<param name="styleClass">lipLabelList</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_beschreibung_list">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabelList</styleclass>
+					<param name="title.html.fallback"> ${value:beschreibung_list}</param>
+					<title>html: ${value:beschreibung_list}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_explanation_state_benefit_cbeckbox" height="25">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">explanation_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="Space_explanation_state_benefit1">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control xsi:type="Label" id="Space_explanation_state_benefit2">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control notifyOnChange="true" xsi:type="Checkbox" id="explanation_state_benefit">
+					<visible/>
+					<printable/>
+					<location width="5" height="5" x="7" y="13" z-order="3"/>
+					<styleclass>Default</styleclass>
+					<binding path="/default/@explanation_state_benefit"/>
+					<format xsi:type="BooleanFormat">
+						<true-representation>true</true-representation>
+						<false-representation>false</false-representation>
+					</format>
+					<validation/>
+				</control>
+				<control labelFor="explanation_state_benefit" xsi:type="Label" id="lb_explanation_state_benefit">
+					<visible/>
+					<printable/>
+					<location width="93" height="5" x="14" y="13" z-order="4"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.explanation_checkbox_text}</title>
+				</control>
+				<control xsi:type="Label" id="Space_explanation_state_benefit_text">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="19" z-order="5"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_subsidy_relevance_title2" height="13">
+				<visible invert="true"/>
+				<editable invert="true"/>
+				<param name="stepperGroup">finish_request_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control lineColor="RGB(0,0,255)" fillColor="transparent" xsi:type="Box" id="Box11">
+					<visible/>
+					<printable/>
+					<location width="91" height="11" x="49" y="1" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name=".background">true</param>
+					<frame right="0.3" bottom="0.3" left="0.3" top="0.3"/>
+					<corners top-left="0.1" top-right="0.1" bottom-right="0.1" bottom-left="0.1"/>
+				</control>
+				<control xsi:type="Label" id="finish_request">
+					<visible/>
+					<printable/>
+					<location width="84" height="5" x="53" y="4" z-order="1"/>
+					<title>Seite 5 - Abschließende Erklärungen</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_subsidy_relevance_title" height="19">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">finish_request_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_finish_request_header">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h2</param>
+					<title>${param:i18n.segment_finish_request_header_master_bonus}</title>
+				</control>
+				<control xsi:type="Label" id="lb_subsidy_relevance_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>lipH3Mt2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<param name="title.html.fallback">${param:i18n.subsidy_relevance_master_bonus_title}</param>
+					<title>html:${param:i18n.subsidy_relevance_master_bonus_title}</title>
+				</control>
+				<control xsi:type="Label" id="lb_subsidy_relevance_label">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="13" z-order="3"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.subsidy_relevance_label}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_subsidy_relevance_checkbox" height="31">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">finish_request_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_subsidy_relevance_text_master_bonus">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabelList</styleclass>
+					<param name="title.html.fallback">${param:i18n.subsidy_relevance_text_master_bonus}</param>
+					<title>html:${param:i18n.subsidy_relevance_text_master_bonus}</title>
+				</control>
+				<control xsi:type="Label" id="Space_subsidy_relevance1">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control xsi:type="Label" id="Space_subsidy_relevance2">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="13" z-order="3"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control notifyOnChange="true" xsi:type="Checkbox" id="subsidy_relevance">
+					<visible/>
+					<printable/>
+					<location width="5" height="5" x="7" y="19" z-order="4"/>
+					<styleclass>Default</styleclass>
+					<binding path="/default/@subsidy_relevance"/>
+					<format xsi:type="BooleanFormat">
+						<true-representation>true</true-representation>
+						<false-representation>false</false-representation>
+					</format>
+					<validation/>
+				</control>
+				<control labelFor="subsidy_relevance" xsi:type="Label" id="lb_subsidy_relevance">
+					<visible/>
+					<printable/>
+					<location width="93" height="5" x="14" y="19" z-order="5"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.explanation_checkbox_text}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_note_of_data_protection_law_text" height="7">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">finish_request_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_note_of_data_protection_law_title">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipH3Mt2</styleclass>
+					<param name="type">header</param>
+					<param name="header.size">h3</param>
+					<title>${param:i18n.note_of_data_protection_law_title_master_bonus}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="segment_proposal_master_bonus_note_of_data_protection_law_checkbox" height="30.76">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">finish_request_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="lb_note_of_data_protection_law_sub">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>lipLabel</styleclass>
+					<param name="title.html.fallback">${param:i18n.note_of_data_protection_law_sub_master_bonus}</param>
+					<title>html:${param:i18n.note_of_data_protection_law_sub_master_bonus}</title>
+				</control>
+				<control xsi:type="Label" id="Space_explanation_note_of_data_protection_law1">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control notifyOnChange="true" xsi:type="Checkbox" id="explanation_note_of_data_protection_law">
+					<visible/>
+					<printable/>
+					<location width="5" height="5" x="7" y="13" z-order="3"/>
+					<styleclass>Default</styleclass>
+					<binding path="/default/@explanation_note_of_data_protection_law"/>
+					<format xsi:type="BooleanFormat">
+						<true-representation>true</true-representation>
+						<false-representation>false</false-representation>
+					</format>
+					<validation/>
+				</control>
+				<control labelFor="explanation_note_of_data_protection_law" xsi:type="Label" id="lb_explanation_note_of_data_protection_law">
+					<visible/>
+					<printable/>
+					<location width="93" height="5" x="14" y="13" z-order="4"/>
+					<styleclass>lipLabel</styleclass>
+					<title>${param:i18n.explanation_checkbox_text}</title>
+				</control>
+				<control xsi:type="Label" id="Space_explanation_note_of_data_protection_law_text">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="19" z-order="5"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control xsi:type="Label" id="Space_explanation_note_of_data_protection_law_text2">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="25" z-order="6"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="proposal_master_bonus_vorschau_button" height="24.73">
+				<visible/>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">finish_request_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control xsi:type="Label" id="Space_master_bonus_vorschau_button">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="1" z-order="1"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control xsi:type="Label" id="Space_between_vorschau_button_and_finish_button_master_bonus">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="13" z-order="3"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control xsi:type="Label" id="Space_between_vorschau_button_and_finish_button_master_bonus_2">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="19" z-order="4"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control href="run:saveChangesBeforePrint" ajaxRequest="true" xsi:type="Link" id="btn_open_master_bonus_print_button2">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="7" z-order="2"/>
+					<styleclass>lipQuickstartForward</styleclass>
+					<title>${param:i18n.print_MP}</title>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="finish_request_btn_active" height="12">
+				<visible xsi:type="CompoundCondition" operation="and">
+					<condition invert="true" xsi:type="ElementCondition" operation="equals">
+						<source-path>/default/@status</source-path>
+						<fixed-value>5</fixed-value>
+					</condition>
+					<condition invert="true" xsi:type="ElementCondition" operation="equals">
+						<source-path>/default/@status</source-path>
+						<fixed-value>2</fixed-value>
+					</condition>
+				</visible>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">finish_request_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control action="run:finishRequest" xsi:type="Button" id="bt_finish_request">
+					<visible/>
+					<printable/>
+					<location width="48" height="10" x="71" y="1" z-order="1"/>
+					<styleclass>primaryAuto</styleclass>
+					<title>${param:i18n.finish}</title>
+					<action-param name="iPath">${iPath:status}</action-param>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="finish_request_btn_disabled" height="13">
+				<visible xsi:type="CompoundCondition" operation="and">
+					<condition invert="true" xsi:type="ElementCondition" operation="equals">
+						<source-path>/default/@status</source-path>
+						<fixed-value>5</fixed-value>
+					</condition>
+					<condition invert="true" xsi:type="ElementCondition" operation="equals">
+						<source-path>/default/@status</source-path>
+						<fixed-value>2</fixed-value>
+					</condition>
+				</visible>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">finish_request_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control action="doNothing" ajaxRequest="true" xsi:type="Button" id="bt_finish_request_disabled">
+					<visible/>
+					<printable/>
+					<location width="48" height="10" x="71" y="1" z-order="1"/>
+					<styleclass>secondaryAuto</styleclass>
+					<param name="styleClass">disabled</param>
+					<title>${param:i18n.finish}</title>
+					<action-param name="iPath">${iPath:status}</action-param>
+				</control>
+			</block>
+			<block xsi:type="Segment" id="finish_request_btn_disabled_sent" height="25">
+				<visible xsi:type="CompoundCondition" operation="or">
+					<condition xsi:type="ElementCondition" operation="equals">
+						<source-path>/default/@status</source-path>
+						<fixed-value>5</fixed-value>
+					</condition>
+					<condition xsi:type="ElementCondition" operation="equals">
+						<source-path>/default/@status</source-path>
+						<fixed-value>2</fixed-value>
+					</condition>
+				</visible>
+				<printable/>
+				<editable/>
+				<param name="stepperGroup">finish_request_master_bonus</param>
+				<param name="scroll.enable">false</param>
+				<control action="doNothing" ajaxRequest="true" xsi:type="Button" id="bt_finish_request_disabled2">
+					<visible/>
+					<printable/>
+					<location width="48" height="10" x="71" y="1" z-order="1"/>
+					<styleclass>secondaryAuto</styleclass>
+					<param name="styleClass">disabled</param>
+					<title>${param:i18n.finish}</title>
+					<action-param name="iPath">${iPath:status}</action-param>
+				</control>
+				<control xsi:type="Label" id="Spacer13">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="12" z-order="2"/>
+					<styleclass>Default</styleclass>
+					<param name="type">responsive.spacer</param>
+					<title> </title>
+				</control>
+				<control xsi:type="Label" id="lb_proposal_sent_string">
+					<visible/>
+					<printable/>
+					<location width="100" height="5" x="7" y="18" z-order="3"/>
+					<styleclass>lipLabel</styleclass>
+					<param name="title.html.fallback">${value:replicated_at_string}</param>
+					<title>html:${value:replicated_at_string}</title>
+				</control>
+			</block>
+		</body>
+	</page>
+</layout>

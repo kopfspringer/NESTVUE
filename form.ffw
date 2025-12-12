@@ -1,0 +1,2018 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<form id="request_proposal_master_bonus" xmlns="http://lucom.com/lip/3.2/form/form" xmlns:layout="http://lucom.com/lip/3.2/form/layout" xmlns:model="http://lucom.com/lip/3.2/form/model" xmlns:relational="http://lucom.com/lip/3.2/form/model/relational" xmlns:sql="http://lucom.com/lip/3.2/form/model/relational/sql" xmlns:ldap="http://lucom.com/lip/3.2/form/model/relational/ldap" xmlns:ws="http://lucom.com/lip/3.2/form/model/relational/ws" xmlns:design="http://lucom.com/lip/3.2/form/design-extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://lucom.com/lip/3.2/form/form form.xsd http://lucom.com/lip/3.2/form/layout layout.xsd http://lucom.com/lip/3.2/form/model model.xsd http://lucom.com/lip/3.2/form/model/relational relational-model.xsd http://lucom.com/lip/3.2/form/model/relational/sql relational-model-sql-extension.xsd http://lucom.com/lip/3.2/form/model/relational/ldap relational-model-ldap-extension.xsd http://lucom.com/lip/3.2/form/model/relational/ws relational-model-ws-extension.xsd http://lucom.com/lip/3.2/form/design-extension design-extension.xsd">
+	<design:locales>en</design:locales>
+	<info>
+		<title>Meisterprämie</title>
+		<title locale="en">master_bonus money</title>
+		<author>Proximity Technology GmbH</author>
+		<version>V0001</version>
+		<printing>
+			<print-layout>print</print-layout>
+		</printing>
+	</info>
+	<param name="record-on-open">first</param>
+	<param name="on-new-record">remember-marked</param>
+	<param name="autoSaveChanges">false</param>
+	<param name="addSegmentInstance.visible">true</param>
+	<param name="showErrorNotification">false</param>
+	<param name="ignoreModifiedTransient">true</param>
+	<param name="requestForm">true</param>
+	<param name="stylesheet">print_call.css</param>
+	<param name=".mail.via">none</param>
+	<param name=".mail.receipient.login">anonymous</param>
+	<accessible/>
+	<attachments>
+		<attachment deleteOnInstanceDelete="true" deleteOnRowDelete="true" dataset="request_attachment" uniqueNames="false">
+			<id>request_attachment</id>
+			<path>form:request_proposal:${instance:key}:request_attachment:${value:id_request_attachment}</path>
+			<storage>db:default</storage>
+			<maxNumber>1</maxNumber>
+			<whiteList>
+				<extension>bmp</extension>
+				<extension>gif</extension>
+				<extension>jpeg</extension>
+				<extension>jpg</extension>
+				<extension>png</extension>
+				<extension>tif</extension>
+				<extension>tiff</extension>
+				<extension>xls</extension>
+				<extension>xlsx</extension>
+				<extension>pps</extension>
+				<extension>ppsx</extension>
+				<extension>ppt</extension>
+				<extension>pptx</extension>
+				<extension>doc</extension>
+				<extension>docx</extension>
+				<extension>pdf</extension>
+				<extension>txt</extension>
+				<extension>rtf</extension>
+			</whiteList>
+		</attachment>
+		<attachment deleteOnInstanceDelete="true" deleteOnRowDelete="true" dataset="request_workflow" uniqueNames="false">
+			<id>request_workflow</id>
+			<path>form:${form:id}:${instance:key}:request_workflow:${value:id_request_workflow}</path>
+			<storage>db:default</storage>
+			<maxNumber>1</maxNumber>
+			<whiteList>
+				<extension>bmp</extension>
+				<extension>gif</extension>
+				<extension>jpeg</extension>
+				<extension>jpg</extension>
+				<extension>png</extension>
+				<extension>tif</extension>
+				<extension>tiff</extension>
+				<extension>xls</extension>
+				<extension>xlsx</extension>
+				<extension>pps</extension>
+				<extension>ppsx</extension>
+				<extension>ppt</extension>
+				<extension>pptx</extension>
+				<extension>doc</extension>
+				<extension>docx</extension>
+				<extension>pdf</extension>
+				<extension>txt</extension>
+				<extension>rtf</extension>
+			</whiteList>
+		</attachment>
+		<attachment deleteOnInstanceDelete="true" deleteOnRowDelete="true" dataset="payment_attachment" autoApply="true" uniqueNames="false">
+			<id>payment_attachment</id>
+			<path>form:${form:id}:${instance:key}:payment_attachment:${value:id_payment_attachment}</path>
+			<storage>db:default</storage>
+			<maxNumber>1</maxNumber>
+			<whiteList>
+				<extension>bmp</extension>
+				<extension>gif</extension>
+				<extension>jpeg</extension>
+				<extension>jpg</extension>
+				<extension>png</extension>
+				<extension>tif</extension>
+				<extension>tiff</extension>
+				<extension>pdf</extension>
+				<extension>xls</extension>
+				<extension>xlsx</extension>
+			</whiteList>
+		</attachment>
+		<attachment deleteOnInstanceDelete="true" deleteOnRowDelete="true" dataset="workflow_payment_attachment" autoApply="true" uniqueNames="false">
+			<id>workflow_payment_attachment</id>
+			<path>form:${form:id}:${instance:key}:workflow_payment_attachment:${value:id_payment_attachment}</path>
+			<storage>db:default</storage>
+			<maxNumber>1</maxNumber>
+			<whiteList>
+				<extension>bmp</extension>
+				<extension>gif</extension>
+				<extension>jpeg</extension>
+				<extension>jpg</extension>
+				<extension>png</extension>
+				<extension>tif</extension>
+				<extension>tiff</extension>
+				<extension>pdf</extension>
+				<extension>xls</extension>
+				<extension>xlsx</extension>
+			</whiteList>
+		</attachment>
+		<attachment deleteOnInstanceDelete="true" uniqueNames="false">
+			<id>__INSTANCE_ATTACHMENTS</id>
+			<path>uuid:${form:uuid}:${instance:key}</path>
+		</attachment>
+	</attachments>
+	<namedCondition name="anonymous">
+		<condition xsi:type="ScriptCondition">
+			<body><![CDATA[return session.subject.id == system.anonymousUser.id;]]></body>
+		</condition>
+	</namedCondition>
+	<namedCondition name="anonymous_existing_account">
+		<condition xsi:type="CompoundCondition" operation="and">
+			<condition/>
+			<condition/>
+			<condition/>
+			<condition/>
+		</condition>
+	</namedCondition>
+	<namedCondition name="context_layout_is_stepper">
+		<condition xsi:type="ScriptCondition">
+			<body><![CDATA[=context.layout.id == "stepper";]]></body>
+		</condition>
+	</namedCondition>
+	<namedCondition name="context_layout_is_workflow">
+		<condition xsi:type="ScriptCondition">
+			<body><![CDATA[=context.layout.id == "workflow";]]></body>
+		</condition>
+	</namedCondition>
+	<namedCondition name="stepper_layout">
+		<condition enabled="false"/>
+	</namedCondition>
+	<namedCondition name="print_draft">
+		<condition xsi:type="ElementCondition" operation="equals">
+			<source-path>/default/@print_draft</source-path>
+			<fixed-value>true</fixed-value>
+		</condition>
+	</namedCondition>
+	<namedCondition name="status_new">
+		<condition xsi:type="ElementCondition" operation="equals">
+			<source-path>/default/@status</source-path>
+			<fixed-value>1</fixed-value>
+		</condition>
+	</namedCondition>
+	<namedCondition name="attachment_replicated">
+		<condition xsi:type="ElementCondition" operation="equals">
+			<source-path>/request_attachment/@replicated</source-path>
+			<fixed-value>true</fixed-value>
+		</condition>
+	</namedCondition>
+	<namedCondition name="instance_type_internal">
+		<condition xsi:type="ScriptCondition">
+			<body><![CDATA[=prox.requestForm.instance_type == "internal";]]></body>
+		</condition>
+	</namedCondition>
+	<namedCondition name="instance_type_external">
+		<condition xsi:type="CompoundCondition" operation="and">
+			<condition xsi:type="ScriptCondition">
+				<body><![CDATA[=prox.requestForm.instance_type == "external";]]></body>
+			</condition>
+		</condition>
+	</namedCondition>
+	<namedCondition name="anonymous_create_account">
+		<condition xsi:type="CompoundCondition" operation="and">
+			<condition/>
+			<condition/>
+		</condition>
+	</namedCondition>
+	<namedCondition name="workflow_open">
+		<condition/>
+	</namedCondition>
+	<namedCondition name="workflow_waiting_not_editable">
+		<condition xsi:type="CompoundCondition" operation="and">
+			<condition/>
+			<condition/>
+		</condition>
+	</namedCondition>
+	<namedCondition name="has_previous_requests">
+		<condition xsi:type="ScriptCondition">
+			<body><![CDATA[=instance.primaryRow.subordinates.previous_requests.count() > 0;]]></body>
+		</condition>
+	</namedCondition>
+	<namedCondition name="workflow_control_mandatory">
+		<condition xsi:type="ScriptCondition">
+			<body><![CDATA[=prox.requestForm.workflowElementMandatory(this);]]></body>
+		</condition>
+	</namedCondition>
+	<namedCondition name="write_permissions">
+		<condition/>
+	</namedCondition>
+	<namedCondition name="isGermanySelected">
+		<condition/>
+	</namedCondition>
+	<namedCondition name="attachmentsVisibleOtherNotVisible">
+		<condition xsi:type="CompoundCondition" operation="and">
+			<condition xsi:type="ScriptCondition">
+				<body><![CDATA[=prox.requestForm.attachmentsVisible();]]></body>
+			</condition>
+			<condition xsi:type="ScriptCondition">
+				<body><![CDATA[=!prox.requestForm.otherAttachment(this);]]></body>
+			</condition>
+		</condition>
+	</namedCondition>
+	<namedCondition name="attachmentsVisible">
+		<condition xsi:type="ScriptCondition">
+			<body><![CDATA[=prox.requestForm.attachmentsVisible();]]></body>
+		</condition>
+	</namedCondition>
+	<namedCondition name="attachmentUploaded">
+		<condition xsi:type="ScriptCondition">
+			<body><![CDATA[=prox.requestForm.attachmentUploaded(this);]]></body>
+		</condition>
+	</namedCondition>
+	<namedCondition name="AttsMandatoryDownload">
+		<condition xsi:type="RefCondition" name="AttTyp107"/>
+	</namedCondition>
+	<namedCondition name="AttsMandatory">
+		<condition xsi:type="ElementCondition" operation="equals">
+			<source-path>/request_attachment/@attachment_type</source-path>
+			<fixed-value>107</fixed-value>
+		</condition>
+	</namedCondition>
+	<namedCondition name="AttTyp107">
+		<condition xsi:type="ElementCondition" operation="equals">
+			<source-path>/request_attachment/@attachment_type</source-path>
+			<fixed-value>107</fixed-value>
+		</condition>
+	</namedCondition>
+	<namedCondition name="AttOther">
+		<condition xsi:type="CompoundCondition" operation="and">
+			<condition xsi:type="ElementCondition" operation="equals">
+				<source-path>/request_attachment/@attachment_type</source-path>
+				<fixed-value>0</fixed-value>
+			</condition>
+			<condition invert="true" xsi:type="RefCondition" name="AttsMandatory"/>
+		</condition>
+	</namedCondition>
+	<script id="init:modules" type="text/Javascript" execute-on="server" href="external:proximity/forms/request_proposal_master_bonus/init_modules.js">
+		<embed/>
+	</script>
+	<script id="init:globalConstants" execute-on="server" href="external:proximity/forms/shared/init_constants.js">
+		<embed/>
+	</script>
+	<script id="init:validations_shared.js" execute-on="server" href="external:proximity/forms/shared/init_validations_shared.js">
+		<embed/>
+	</script>
+	<script id="init:global_shared" execute-on="server" href="external:proximity/forms/shared/init_global_shared.js">
+		<embed/>
+	</script>
+	<script id="init:constants" execute-on="server" href="external:proximity/forms/request_proposal_master_bonus/init_constants.js">
+		<embed/>
+	</script>
+	<script id="init:requestFormSettings" execute-on="server" href="external:proximity/forms/request_proposal_master_bonus/init_requestFormSettings.js">
+		<embed/>
+	</script>
+	<script id="init:validations" execute-on="server" href="external:proximity/forms/request_proposal_master_bonus/init_validations.js">
+		<embed/>
+	</script>
+	<script id="init:global" execute-on="server" href="external:proximity/forms/request_proposal_master_bonus/init_global.js">
+		<embed/>
+	</script>
+	<script id="init:LifecycleEvents" execute-on="server" href="external:proximity/forms/request_proposal_master_bonus/init_LifecycleEvents.js">
+		<embed/>
+	</script>
+	<script id="ajax:ProxUtils" execute-on="server" href="external:proximity/fms-lucom-base/ajax_ProxUtils.js">
+		<embed/>
+	</script>
+	<script id="run:setMailSent" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/run_setMailSent.js">
+		<embed/>
+	</script>
+	<script id="run:unsetMailSent" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/run_unsetMailSent.js">
+		<embed/>
+	</script>
+	<script id="run:sendMail" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/run_sendMail.js">
+		<embed/>
+	</script>
+	<script id="run:stepperLayout" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/run_stepperLayout.js">
+		<embed/>
+	</script>
+	<script id="run:workflowLayout" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/run_workflowLayout.js">
+		<embed/>
+	</script>
+	<script id="run:clearFormData" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/run_clearFormData.js">
+		<embed/>
+	</script>
+	<script id="run:clearReplicatedAttachments" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/run_clearReplicatedAttachments.js">
+		<embed/>
+	</script>
+	<script id="run:exitForm" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/run_exitForm.js">
+		<embed/>
+	</script>
+	<script id="run:removeAttachment" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/run_removeAttachment.js">
+		<embed/>
+	</script>
+	<script id="run:print" execute-on="server" href="external:proximity/forms/request_proposal_master_bonus/run_print.js">
+		<embed/>
+	</script>
+	<script id="run:finishRequest" execute-on="server" href="external:proximity/forms/request_proposal_master_bonus/run_finishRequest.js">
+		<embed/>
+	</script>
+	<script id="run:finishWorkflow" execute-on="server" href="external:proximity/forms/request_proposal_master_bonus/run_finishWorkflow.js">
+		<embed/>
+	</script>
+	<script id="run:correctWorkflow" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/run_correctWorkflow.js">
+		<embed/>
+	</script>
+	<script id="run:newComment" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/run_newComment.js">
+		<embed/>
+	</script>
+	<script id="run:removeResubmission" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/run_removeResubmission.js">
+		<embed/>
+	</script>
+	<script id="run:removeWorkflowAttachment" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/run_removeWorkflowAttachment.js">
+		<embed/>
+	</script>
+	<script id="stepper" type="text/Javascript" href="script/proximity/forms/request_proposal_master_bonus/stepper.js">
+		<embed xsi:type="RefCondition" name="context_layout_is_stepper"/>
+	</script>
+	<script id="workflow" type="text/Javascript" href="script/proximity/forms/request_proposal_master_bonus/workflow.js">
+		<embed xsi:type="RefCondition" name="context_layout_is_workflow"/>
+	</script>
+	<script id="dataset:organisations:load" execute-on="server" href="external:proximity/fms-lucom-base/requestForm/data_organisations.js">
+		<embed/>
+	</script>
+	<script id="run:addContactPerson" execute-on="server" href="external:proximity/forms/request_proposal_master_bonus/run_addContactPerson.js">
+		<embed/>
+	</script>
+	<script id="run:setLanguage" execute-on="server" href="external:proximity/forms/shared/run_set_language.js">
+		<embed/>
+	</script>
+	<script id="run:saveChangesBeforePrint" execute-on="server" href="external:proximity/forms/shared/run_saveChangesBeforePrint.js">
+		<embed/>
+	</script>
+	<script id="run:printFinalPdf" execute-on="server" href="external:proximity/forms/request_proposal_master_bonus/run_printFinalPdf.js">
+		<embed/>
+	</script>
+	<script id="run:deleteSoft" execute-on="server" href="external:proximity/forms/request_proposal_master_bonus/run_delete_soft.js">
+		<embed/>
+	</script>
+	<script id="run:recover" execute-on="server" href="external:proximity/forms/request_proposal_master_bonus/run_recover.js">
+		<embed/>
+	</script>
+	<model:model xsi:type="RelationalModel" xmlns="http://lucom.com/lip/3.2/form/model/relational">
+		<dataset id="default" usage="primary">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>REQUEST_PROPOSAL</sql:table>
+				<sql:select>SELECT ${columns} FROM ${table} WHERE ${keys}</sql:select>
+				<sql:select-keys>select id_request_proposal from (${*|prox.datasetSqlFile:request_proposal}) as ${table}</sql:select-keys>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<key>id_request_proposal</key>
+			<element id="id_request_proposal" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="case_number" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>12</max-length>
+			</element>
+			<element id="request_bracket" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<remember>true</remember>
+				<max-length>50</max-length>
+			</element>
+			<element id="id_measure" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<transaction>once</transaction>
+				<lookup>
+					<active/>
+					<dataset>lookup_measure</dataset>
+					<element>fnr</element>
+					<match lookup-element="num" local-element="temp_num"/>
+				</lookup>
+				<precision>12</precision>
+			</element>
+			<element id="applicant_title" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<lookup>
+					<active/>
+					<dataset>ABK_GP_AKADEMISCHER_TITEL</dataset>
+					<element>bezeichnung</element>
+					<match lookup-element="id" local-element="applicant_title"/>
+				</lookup>
+				<precision>12</precision>
+			</element>
+			<element id="applicant_salutation" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>30</max-length>
+			</element>
+			<element id="applicant_first_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>40</max-length>
+			</element>
+			<element id="applicant_last_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>40</max-length>
+			</element>
+			<element id="applicant_birthday" xsi:type="DateElement">
+				<sql:element>
+					<sql:datatype>DATETIME</sql:datatype>
+				</sql:element>
+				<validator>
+					<script><![CDATA[validations.errorsApplicantBirthday($$);]]></script>
+				</validator>
+				<param name=".processPart">date</param>
+			</element>
+			<element id="applicant_country" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>5</max-length>
+			</element>
+			<element id="applicant_street" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>60</max-length>
+			</element>
+			<element id="applicant_house_number" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>10</max-length>
+			</element>
+			<element id="applicant_postal_code" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<transaction>repeating</transaction>
+				<lookup>
+					<active xsi:type="CompoundCondition" operation="or">
+						<condition xsi:type="RefCondition" name="isGermanySelected"/>
+						<condition invert="true" xsi:type="ElementCondition" operation="filled">
+							<source-path>/default/@applicant_nationality</source-path>
+						</condition>
+					</active>
+					<dataset>v_cities</dataset>
+					<element>postcode</element>
+					<match lookup-element="municipality_name" local-element="applicant_city"/>
+					<match lookup-element="postcode" local-element="applicant_postal_code"/>
+					<match lookup-element="nutscode2" local-element="applicant_nutscode2"/>
+					<match lookup-element="nutscode3" local-element="applicant_nuts_code"/>
+				</lookup>
+				<validator>
+					<script><![CDATA[prox.validateFunctions.default.validatePostcode($$);]]></script>
+				</validator>
+				<max-length>10</max-length>
+			</element>
+			<element id="applicant_city" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<lookup>
+					<active/>
+					<dataset>NRW_CITY_LOOKUP</dataset>
+					<element>municipality_name</element>
+					<match lookup-element="municipality_name" local-element="applicant_city"/>
+					<match lookup-element="postcode" local-element="applicant_postal_code"/>
+				</lookup>
+				<max-length>40</max-length>
+			</element>
+			<element id="applicant_nuts_code" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<transaction>repeating</transaction>
+				<lookup>
+					<active/>
+					<dataset>NRW_CITY_LOOKUP</dataset>
+					<element>nutscode3</element>
+					<match lookup-element="postcode" local-element="applicant_postal_code"/>
+				</lookup>
+				<max-length>100</max-length>
+			</element>
+			<element id="applicant_nutscode2" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<lookup>
+					<active/>
+					<dataset>NRW_CITY_LOOKUP</dataset>
+					<element>nutscode2</element>
+					<match lookup-element="postcode" local-element="applicant_postal_code"/>
+				</lookup>
+				<max-length>5</max-length>
+			</element>
+			<element id="applicant_phone_number" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>30</max-length>
+			</element>
+			<element id="contact_mail" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<validator>
+					<script><![CDATA[validateWithRegexOnField($$);]]></script>
+				</validator>
+				<max-length>100</max-length>
+			</element>
+			<element id="chamber_certificate_headquarter_in_nrw" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="applicant_id_number" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="applicant_nationality" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<transaction>repeating</transaction>
+				<lookup>
+					<active/>
+					<dataset>countries</dataset>
+					<element>KUERZEL</element>
+					<match lookup-element="KUERZEL" local-element="applicant_nationality"/>
+				</lookup>
+				<max-length>100</max-length>
+			</element>
+			<element id="applicant_nationality_full" transient="true" xsi:type="StringElement">
+				<lookup>
+					<active/>
+					<dataset>countries</dataset>
+					<element>LAND</element>
+					<match lookup-element="KUERZEL" local-element="applicant_nationality"/>
+				</lookup>
+				<max-length>100</max-length>
+			</element>
+			<element id="bank_account_owner" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>160</max-length>
+			</element>
+			<element id="bank_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="iban" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<validator>
+					<script><![CDATA[validateWithRegexOnField($$);]]></script>
+				</validator>
+				<max-length>100</max-length>
+			</element>
+			<element id="further_remarks" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>500</max-length>
+			</element>
+			<element id="beschreibung_list" transient="true" xsi:type="StringElement">
+				<max-length>40000</max-length>
+			</element>
+			<element id="explanation_state_benefit" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="subsidy_relevance" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="explanation_note_of_data_protection_law" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="request_funding_check" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="renderAttachments" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="deleted_at" xsi:type="DateElement">
+				<sql:element>
+					<sql:datatype>DATETIME</sql:datatype>
+				</sql:element>
+			</element>
+			<element id="temp_num" transient="true" xsi:type="StringElement">
+				<max-length>20</max-length>
+			</element>
+			<element id="ID_USER" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<default type="script"><![CDATA[var id_user = session.subject.id;
+             return id_user == system.anonymousUser.id ? null : id_user;]]></default>
+				<max-length>80</max-length>
+			</element>
+			<element id="status" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>NUMERIC</sql:datatype>
+				</sql:element>
+				<default>1</default>
+				<precision>1</precision>
+			</element>
+			<element id="workflow_user_comments" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="workflow_system_comments" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="workflow_request_data_changed_comments" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="last_modified" xsi:type="DateElement">
+				<sql:element>
+					<sql:datatype>DATETIME</sql:datatype>
+				</sql:element>
+			</element>
+			<element id="modified_by_id_user" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>80</max-length>
+			</element>
+			<element id="project_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>240</max-length>
+			</element>
+			<element id="instance_type" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>1</precision>
+			</element>
+			<element id="version" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>12</precision>
+			</element>
+			<element id="created" xsi:type="DateElement">
+				<sql:element>
+					<sql:datatype>DATETIME</sql:datatype>
+				</sql:element>
+			</element>
+			<element id="id_legal_form" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>12</precision>
+			</element>
+			<element id="id_orga_type" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>12</precision>
+			</element>
+			<element id="replicated_at" xsi:type="DateElement">
+				<sql:element>
+					<sql:datatype>DATETIME</sql:datatype>
+				</sql:element>
+			</element>
+			<element id="FOERDERTYP_ID" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>12</precision>
+			</element>
+			<element id="request_type" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>12</precision>
+			</element>
+			<element id="deliverWithError" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="measure_name" transient="true" xsi:type="StringElement">
+				<lookup>
+					<active/>
+					<dataset>lookup_measure</dataset>
+					<element>name</element>
+					<match lookup-element="fnr" local-element="id_measure"/>
+					<match lookup-element="FOERDERTYP_ID" local-element="FOERDERTYP_ID"/>
+				</lookup>
+				<max-length>200</max-length>
+			</element>
+			<element id="sent" xsi:type="DateElement">
+				<sql:element>
+					<sql:datatype>DATETIME</sql:datatype>
+				</sql:element>
+				<param name=".processPart">date</param>
+			</element>
+			<element id="replicated_from" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>80</max-length>
+			</element>
+			<element id="replicated_at_string" transient="true" xsi:type="StringElement">
+				<max-length>500</max-length>
+			</element>
+			<element id="replicated_from_firstname" transient="true" xsi:type="StringElement">
+				<lookup>
+					<active/>
+					<dataset>users</dataset>
+					<element>FIRST_NAME</element>
+					<match lookup-element="ID_USER" local-element="replicated_from"/>
+				</lookup>
+				<max-length>200</max-length>
+			</element>
+			<element id="replicated_from_lastname" transient="true" xsi:type="StringElement">
+				<lookup>
+					<active/>
+					<dataset>users</dataset>
+					<element>LAST_NAME</element>
+					<match lookup-element="ID_USER" local-element="replicated_from"/>
+				</lookup>
+				<max-length>200</max-length>
+			</element>
+			<element id="prt_create_at" transient="true" xsi:type="StringElement">
+				<max-length>100</max-length>
+			</element>
+			<element id="attachments_overview_other" transient="true" xsi:type="StringElement">
+				<max-length>400000</max-length>
+			</element>
+			<element id="print_draft" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="status_name" transient="true" xsi:type="StringElement">
+				<max-length>50</max-length>
+			</element>
+			<element id="deleted_from_user_id" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>80</max-length>
+			</element>
+			<element id="deleted_from_name" transient="true" xsi:type="StringElement">
+				<lookup>
+					<active/>
+					<dataset>users</dataset>
+					<element>FULL_NAME</element>
+					<match lookup-element="ID_USER" local-element="deleted_from_user_id"/>
+				</lookup>
+				<max-length>200</max-length>
+			</element>
+			<element id="days_to_deletion" transient="true" xsi:type="NumberElement">
+				<precision>6</precision>
+			</element>
+			<element id="explanation_entitled" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="import_contact_data_to_target" transient="true" xsi:type="StringElement">
+				<max-length>100</max-length>
+			</element>
+			<element id="import_contact_data_from_source" transient="true" xsi:type="StringElement">
+				<max-length>150</max-length>
+			</element>
+			<element id="project_description" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>1500</max-length>
+			</element>
+			<element id="cooperation_project" xsi:type="BooleanElement">
+				<sql:element>
+					<sql:datatype>SMALLINT</sql:datatype>
+				</sql:element>
+				<default>false</default>
+			</element>
+			<element id="id_contact_salutation" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<lookup>
+					<active/>
+					<dataset>gender</dataset>
+					<element>gender</element>
+					<match lookup-element="id_gender" local-element="id_contact_salutation"/>
+				</lookup>
+				<max-length>36</max-length>
+			</element>
+			<element id="id_contact_title" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<lookup>
+					<active/>
+					<dataset>ABK_GP_AKADEMISCHER_TITEL</dataset>
+					<element>bezeichnung</element>
+					<match lookup-element="id" local-element="id_contact_title"/>
+				</lookup>
+				<precision>12</precision>
+			</element>
+			<element id="contact_first_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>40</max-length>
+			</element>
+			<element id="contact_last_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="contact_phone_number" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>30</max-length>
+			</element>
+			<element id="different_place_of_execution" xsi:type="BooleanElement">
+				<sql:element>
+					<sql:datatype>SMALLINT</sql:datatype>
+				</sql:element>
+				<default>false</default>
+			</element>
+			<element id="different_place_of_execution_street" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>60</max-length>
+			</element>
+			<element id="different_place_of_execution_number" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>10</max-length>
+			</element>
+			<element id="different_place_of_execution_postal_code" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<transaction>repeating</transaction>
+				<max-length>10</max-length>
+			</element>
+			<element id="different_place_of_execution_city" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>40</max-length>
+			</element>
+			<element id="different_place_of_execution_country" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>20</max-length>
+			</element>
+		</dataset>
+		<dataset id="request_attachment" usage="linked">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>REQUEST_PROPOSAL_ATTACHMENT</sql:table>
+				<sql:select>SELECT ${table}.id_request_attachment,${table}.id_request_proposal,${table}.id_request_workflow,${table}.attachment_type,${table}.description,${table}.replicated, ${table}.external_upload, ${table}.BLOB_DOK_ID FROM ${table} JOIN REQUEST_ATTACHMENT_TYPE AttType ON ${table}.attachment_type = AttType.attachment_type LEFT JOIN v_measure_attachment vma ON vma.attachment_type = AttType.attachment_type AND (vma.BLOB_DOK_ID = REQUEST_PROPOSAL_ATTACHMENT.BLOB_DOK_ID OR REQUEST_PROPOSAL_ATTACHMENT.BLOB_DOK_ID IS null) AND vma.FNR = ${value:id_measure} AND vma.FOERDERTYP_ID = ${value:FOERDERTYP_ID} WHERE ${table}.id_request_proposal = ${value:id_request_proposal} AND ((vma.FNR = ${value:id_measure} AND vma.FOERDERTYP_ID = ${value:FOERDERTYP_ID}) OR (vma.FNR is null AND vma.FOERDERTYP_ID is null)) ORDER BY ISNULL(vma.DATEI_NAME), vma.DATEI_NAME ASC, ${table}.attachment_type DESC</sql:select>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<key>id_request_attachment</key>
+			<link delete-option="cascade">
+				<elements>id_request_proposal</elements>
+				<ref-dataset>default</ref-dataset>
+				<ref-elements>id_request_proposal</ref-elements>
+			</link>
+			<element id="id_request_attachment" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="id_request_proposal" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="id_request_workflow" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="attachment_type" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>NUMERIC</sql:datatype>
+				</sql:element>
+				<precision>3</precision>
+			</element>
+			<element id="propertyKey" transient="true" xsi:type="StringElement">
+				<max-length>100</max-length>
+			</element>
+			<element id="type_description" transient="true" xsi:type="StringElement">
+				<max-length>1000</max-length>
+			</element>
+			<element id="tooltip" transient="true" xsi:type="StringElement">
+				<max-length>1000</max-length>
+			</element>
+			<element id="replicated" xsi:type="BooleanElement">
+				<sql:element>
+					<sql:datatype>SMALLINT</sql:datatype>
+				</sql:element>
+				<default>false</default>
+			</element>
+			<element id="external_upload" xsi:type="BooleanElement">
+				<sql:element>
+					<sql:datatype>SMALLINT</sql:datatype>
+				</sql:element>
+				<default>false</default>
+			</element>
+			<element id="uploadbox" transient="true" xsi:type="StringElement">
+				<max-length>200</max-length>
+			</element>
+			<element id="download" transient="true" xsi:type="StringElement">
+				<max-length>1000</max-length>
+			</element>
+			<element id="description" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="temp" transient="true" xsi:type="NumberElement">
+				<default>1</default>
+				<precision>12</precision>
+			</element>
+			<element id="template_download" transient="true" xsi:type="StringElement">
+				<calculation>
+					<expression><![CDATA[=addTemplateDownloadLink(this.row, $FOERDERTYP_ID.value, $id_measure.value);]]></expression>
+					<active/>
+				</calculation>
+				<max-length>2000</max-length>
+			</element>
+			<element id="BLOB_DOK_ID" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>12</precision>
+			</element>
+			<element id="index_attachement" transient="true" xsi:type="BooleanElement"/>
+			<element id="index_delete_attachment" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="label_description" transient="true" xsi:type="StringElement">
+				<max-length>80</max-length>
+			</element>
+			<element id="upload_note" transient="true" xsi:type="StringElement">
+				<max-length>20000</max-length>
+			</element>
+		</dataset>
+		<dataset id="v_cities" readonly="true" usage="lookup">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>V_CITIES</sql:table>
+				<sql:select>SELECT DISTINCT municipality_name, postcode, nutscode2, nutscode3 FROM V_CITIES</sql:select>
+				<sql:count>SELECT COUNT(*) FROM V_CITIES</sql:count>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<element id="municipality_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<param name="lookup.header">${param:i18n.city}</param>
+				<max-length>50</max-length>
+			</element>
+			<element id="postcode" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<param name="lookup.header">${param:i18n.postcode}</param>
+				<max-length>5</max-length>
+			</element>
+			<element id="nutscode3" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>5</max-length>
+			</element>
+			<element id="nutscode2" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>5</max-length>
+			</element>
+		</dataset>
+		<dataset id="NRW_CITY_LOOKUP" readonly="true" usage="lookup">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>V_CITIES</sql:table>
+				<sql:select>SELECT DISTINCT municipality_name, postcode, nutscode2, nutscode3 FROM V_CITIES</sql:select>
+				<sql:count>SELECT COUNT(*) FROM V_CITIES</sql:count>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<element id="municipality_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<param name="lookup.header">Ort</param>
+				<max-length>250</max-length>
+			</element>
+			<element id="postcode" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<param name="lookup.header">PLZ</param>
+				<max-length>250</max-length>
+			</element>
+			<element id="nutscode2" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>5</max-length>
+			</element>
+			<element id="nutscode3" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>5</max-length>
+			</element>
+		</dataset>
+		<dataset id="lookup_measure" readonly="true" usage="lookup">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>v_measure</sql:table>
+				<sql:select>SELECT DISTINCT fnr, name, FOERDERTYP_ID, REGISTRIERUNG, STR_JN, num FROM v_measure</sql:select>
+				<sql:count>SELECT COUNT(DISTINCT fnr) FROM v_measure</sql:count>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<element id="name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>200</max-length>
+			</element>
+			<element id="fnr" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>12</precision>
+				<max-value>10</max-value>
+			</element>
+			<element id="STR_JN" xsi:type="BooleanElement">
+				<sql:element>
+					<sql:datatype>SMALLINT</sql:datatype>
+				</sql:element>
+				<default>false</default>
+			</element>
+			<element id="FOERDERTYP_ID" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>12</precision>
+			</element>
+			<element id="REGISTRIERUNG" xsi:type="BooleanElement">
+				<sql:element>
+					<sql:datatype>SMALLINT</sql:datatype>
+				</sql:element>
+				<default>false</default>
+			</element>
+			<element id="num" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>20</max-length>
+			</element>
+		</dataset>
+		<dataset id="organisations" readonly="true" usage="lookup">
+			<element id="id" xsi:type="StringElement">
+				<max-length>36</max-length>
+			</element>
+			<element id="name" xsi:type="StringElement">
+				<max-length>100</max-length>
+			</element>
+			<element id="street" xsi:type="StringElement">
+				<max-length>100</max-length>
+			</element>
+			<element id="postcode" xsi:type="StringElement">
+				<max-length>15</max-length>
+			</element>
+			<element id="street_no" xsi:type="StringElement">
+				<max-length>10</max-length>
+			</element>
+			<element id="city" xsi:type="StringElement">
+				<max-length>50</max-length>
+			</element>
+			<element id="com_id_layout" xsi:type="StringElement">
+				<max-length>100</max-length>
+			</element>
+			<element id="name_layout" xsi:type="StringElement">
+				<max-length>100</max-length>
+			</element>
+		</dataset>
+		<dataset id="users" readonly="true" usage="lookup">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>V_USERS</sql:table>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<element id="ID_USER" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>80</max-length>
+			</element>
+			<element id="FIRST_NAME" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>30</max-length>
+			</element>
+			<element id="LAST_NAME" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>30</max-length>
+			</element>
+			<element id="FULL_NAME" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>120</max-length>
+			</element>
+			<element id="EMAIL" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>200</max-length>
+			</element>
+		</dataset>
+		<dataset id="workflow_type" readonly="true" usage="lookup">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>REQUEST_PROPOSAL_WORKFLOW_TYPE</sql:table>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<element id="id" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>NUMERIC</sql:datatype>
+				</sql:element>
+				<precision>12</precision>
+			</element>
+			<element id="title" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="description" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>500</max-length>
+			</element>
+			<element id="request_type" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>NUMERIC</sql:datatype>
+				</sql:element>
+				<precision>2</precision>
+			</element>
+			<element id="orderby" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>NUMERIC</sql:datatype>
+				</sql:element>
+				<precision>2</precision>
+			</element>
+		</dataset>
+		<dataset id="request_workflow_all_comments" usage="linked">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>REQUEST_PROPOSAL_WORKFLOW_COMMENT</sql:table>
+				<sql:select>SELECT c.*,
+       w.id_request_proposal,
+       t.title
+  FROM REQUEST_PROPOSAL_WORKFLOW_COMMENT c
+  JOIN REQUEST_PROPOSAL_WORKFLOW w ON c.id_request_workflow = w.id_request_workflow
+  JOIN REQUEST_PROPOSAL_WORKFLOW_TYPE t ON t.id = w.workflow_type
+  WHERE w.id_request_proposal = ${value:id_request_proposal}
+  ORDER BY c.created desc;</sql:select>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<key>id_request_workflow_comment</key>
+			<link delete-option="cascade">
+				<elements>id_request_proposal</elements>
+				<ref-dataset>default</ref-dataset>
+				<ref-elements>id_request_proposal</ref-elements>
+			</link>
+			<element id="id_request_workflow_comment" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="id_request_workflow" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="id_user" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>80</max-length>
+			</element>
+			<element id="comment" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>4096</max-length>
+			</element>
+			<element id="created" xsi:type="DateElement">
+				<sql:element>
+					<sql:datatype>DATETIME</sql:datatype>
+				</sql:element>
+			</element>
+			<element id="title" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="first_name" transient="true" xsi:type="StringElement">
+				<lookup>
+					<active/>
+					<dataset>users</dataset>
+					<element>FIRST_NAME</element>
+					<match lookup-element="ID_USER" local-element="id_user"/>
+				</lookup>
+				<max-length>30</max-length>
+			</element>
+			<element id="last_name" transient="true" xsi:type="StringElement">
+				<lookup>
+					<active/>
+					<dataset>users</dataset>
+					<element>LAST_NAME</element>
+					<match lookup-element="ID_USER" local-element="id_user"/>
+				</lookup>
+				<max-length>30</max-length>
+			</element>
+			<element id="created_string" transient="true" xsi:type="StringElement">
+				<max-length>100</max-length>
+			</element>
+			<element id="type" transient="true" xsi:type="NumberElement">
+				<precision>1</precision>
+			</element>
+			<element id="id_request_proposal" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+		</dataset>
+		<dataset id="ABK_GP_ORGANISATIONSART" readonly="true" usage="lookup">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>ABK_GP_ORGANISATIONSART</sql:table>
+				<sql:order>DISPLAY_ORDER ASC</sql:order>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<element id="BEZEICHNUNG" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>64</max-length>
+			</element>
+			<element id="ID" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>8</precision>
+			</element>
+		</dataset>
+		<dataset id="ABK_GP_AKADEMISCHER_TITEL" usage="lookup">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>ABK_GP_AKADEMISCHER_TITEL</sql:table>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<element id="id" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<precision>12</precision>
+			</element>
+			<element id="bezeichnung" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>200</max-length>
+			</element>
+		</dataset>
+		<dataset id="gender" usage="lookup">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>GENDER</sql:table>
+				<sql:order>id_gender ASC</sql:order>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<element id="id_gender" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="salutation_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="gender" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>30</max-length>
+			</element>
+		</dataset>
+		<dataset id="countries" readonly="true" usage="lookup">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>ABK_LAND</sql:table>
+				<sql:select>SELECT KUERZEL, LAND, LANDNR FROM ABK_LAND WHERE BUNDESLAND is NULL AND LANDNR != 6 ORDER BY LANDNR</sql:select>
+				<sql:count>SELECT COUNT(LANDNR) FROM ABK_LAND WHERE BUNDESLAND is NULL AND LANDNR != 6 ORDER BY LANDNR</sql:count>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<element id="KUERZEL" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<param name="lookup.header">Länderkennung</param>
+				<max-length>5</max-length>
+			</element>
+			<element id="LAND" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<param name="lookup.header">Land</param>
+				<max-length>100</max-length>
+			</element>
+			<element id="LANDNR" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>12</precision>
+			</element>
+		</dataset>
+		<dataset id="ABK_GP_WIRTSCHAFTSZWEIGE" readonly="true" usage="lookup">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>ABK_GP_WIRTSCHAFTSZWEIGE</sql:table>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<element id="ID" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>12</precision>
+			</element>
+			<element id="BEZEICHNUNG" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>200</max-length>
+			</element>
+		</dataset>
+		<dataset id="request_proposal_authorized_representative" usage="linked">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>REQUEST_PROPOSAL_AUTHORIZED_REPRESENTATIVE</sql:table>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<key>id_authorized_representative</key>
+			<link delete-option="cascade">
+				<elements>id_request_proposal</elements>
+				<ref-dataset>default</ref-dataset>
+				<ref-elements>id_request_proposal</ref-elements>
+			</link>
+			<element id="id_authorized_representative" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="id_request_proposal" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="authorized_representative_last_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="authorized_representative_first_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="id_authorized_representative_salutation" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<lookup>
+					<active/>
+					<dataset>gender</dataset>
+					<element>gender</element>
+					<match lookup-element="id_gender" local-element="id_authorized_representative_salutation"/>
+				</lookup>
+				<precision>12</precision>
+			</element>
+			<element id="id_authorized_representative_title" transient="true" xsi:type="NumberElement">
+				<lookup>
+					<active/>
+					<dataset>ABK_GP_AKADEMISCHER_TITEL</dataset>
+					<element>bezeichnung</element>
+					<match lookup-element="id" local-element="id_authorized_representative_title"/>
+				</lookup>
+				<precision>12</precision>
+			</element>
+			<element id="rowNr" transient="true" xsi:type="NumberElement">
+				<calculation>
+					<expression><![CDATA[=$$ = this.row.number + 1;]]></expression>
+					<active/>
+				</calculation>
+				<precision>12</precision>
+			</element>
+			<element id="import_contact_data_to_target" transient="true" xsi:type="StringElement">
+				<max-length>100</max-length>
+			</element>
+			<element id="import_contact_data_from_source" transient="true" xsi:type="StringElement">
+				<max-length>150</max-length>
+			</element>
+		</dataset>
+		<dataset id="request_proposal_economic_owner" usage="linked">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>REQUEST_PROPOSAL_ECONOMIC_OWNER</sql:table>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<key>id_economic_owner</key>
+			<link delete-option="cascade">
+				<elements>id_request_proposal</elements>
+				<ref-dataset>default</ref-dataset>
+				<ref-elements>id_request_proposal</ref-elements>
+			</link>
+			<element id="id_economic_owner" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="id_request_proposal" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="import_contact_data_to_target" transient="true" xsi:type="StringElement">
+				<max-length>100</max-length>
+			</element>
+			<element id="import_contact_data_from_source" transient="true" xsi:type="StringElement">
+				<max-length>150</max-length>
+			</element>
+			<element id="id_economic_owner_salutation" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>12</precision>
+			</element>
+			<element id="id_economic_owner_title" transient="true" xsi:type="NumberElement">
+				<lookup>
+					<active/>
+					<dataset>ABK_GP_AKADEMISCHER_TITEL</dataset>
+					<element>bezeichnung</element>
+					<match lookup-element="id" local-element="id_economic_owner_title"/>
+				</lookup>
+				<precision>12</precision>
+			</element>
+			<element id="economic_owner_first_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="economic_owner_last_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="economic_owner_birthday" xsi:type="DateElement">
+				<sql:element>
+					<sql:datatype>DATETIME</sql:datatype>
+				</sql:element>
+				<param name=".processPart">date</param>
+			</element>
+			<element id="economic_owner_id_number" transient="true" xsi:type="StringElement">
+				<max-length>200</max-length>
+			</element>
+			<element id="economic_owner_identification_number" transient="true" xsi:type="StringElement">
+				<max-length>2000</max-length>
+			</element>
+			<element id="row_number" transient="true" xsi:type="StringElement">
+				<calculation>
+					<expression><![CDATA[=$$.value = this.row.number + 1;]]></expression>
+					<active/>
+				</calculation>
+				<max-length>12</max-length>
+			</element>
+		</dataset>
+		<dataset id="request_proposal_attachment" usage="linked">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>REQUEST_PROPOSAL_ATTACHMENT</sql:table>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<key>id_request_attachment</key>
+			<link delete-option="cascade">
+				<elements>id_request_proposal</elements>
+				<ref-dataset>default</ref-dataset>
+				<ref-elements>id_request_proposal</ref-elements>
+			</link>
+			<element id="id_request_attachment" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="id_request_proposal" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+		</dataset>
+		<dataset id="request_workflow" usage="linked">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>REQUEST_PROPOSAL_WORKFLOW</sql:table>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<key>id_request_workflow</key>
+			<link delete-option="cascade">
+				<elements>id_request_proposal</elements>
+				<ref-dataset>default</ref-dataset>
+				<ref-elements>id_request_proposal</ref-elements>
+			</link>
+			<element id="id_request_workflow" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="id_request_proposal" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="workflow_type" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>NUMERIC</sql:datatype>
+				</sql:element>
+				<precision>3</precision>
+			</element>
+			<element id="toDo" transient="true" xsi:type="BooleanElement"/>
+			<element id="last_modified" xsi:type="DateElement">
+				<sql:element>
+					<sql:datatype>DATETIME</sql:datatype>
+				</sql:element>
+			</element>
+			<element id="modified_by_id_user" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>80</max-length>
+			</element>
+			<element id="description" transient="true" xsi:type="StringElement">
+				<lookup>
+					<active/>
+					<dataset>workflow_type</dataset>
+					<element>description</element>
+					<match lookup-element="id" local-element="workflow_type"/>
+				</lookup>
+				<max-length>500</max-length>
+			</element>
+			<element id="title" transient="true" xsi:type="StringElement">
+				<lookup>
+					<active/>
+					<dataset>workflow_type</dataset>
+					<element>title</element>
+					<match lookup-element="id" local-element="workflow_type"/>
+				</lookup>
+				<max-length>100</max-length>
+			</element>
+			<element id="rowNum" transient="true" xsi:type="NumberElement">
+				<calculation>
+					<expression><![CDATA[=this.row.number + 1;]]></expression>
+					<active/>
+				</calculation>
+				<precision>12</precision>
+			</element>
+			<element id="comment" transient="true" xsi:type="StringElement">
+				<max-length>4096</max-length>
+			</element>
+			<element id="status" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>NUMERIC</sql:datatype>
+				</sql:element>
+				<precision>1</precision>
+			</element>
+			<element id="finished_message" transient="true" xsi:type="StringElement">
+				<max-length>1000</max-length>
+			</element>
+			<element id="first_name" transient="true" xsi:type="StringElement">
+				<lookup>
+					<active/>
+					<dataset>users</dataset>
+					<element>FIRST_NAME</element>
+					<match lookup-element="ID_USER" local-element="modified_by_id_user"/>
+				</lookup>
+				<max-length>30</max-length>
+			</element>
+			<element id="last_name" transient="true" xsi:type="StringElement">
+				<lookup>
+					<active/>
+					<dataset>users</dataset>
+					<element>LAST_NAME</element>
+					<match lookup-element="ID_USER" local-element="modified_by_id_user"/>
+				</lookup>
+				<max-length>30</max-length>
+			</element>
+			<element id="status_selected" transient="true" xsi:type="NumberElement">
+				<precision>1</precision>
+			</element>
+			<element id="uploadbox" transient="true" xsi:type="StringElement">
+				<max-length>1000</max-length>
+			</element>
+			<element id="download" transient="true" xsi:type="StringElement">
+				<max-length>1000</max-length>
+			</element>
+			<element id="status_display" transient="true" xsi:type="StringElement">
+				<max-length>100</max-length>
+			</element>
+			<element id="editable" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="resubmission" xsi:type="DateElement">
+				<sql:element>
+					<sql:datatype>DATETIME</sql:datatype>
+				</sql:element>
+				<param name=".processPart">date</param>
+			</element>
+			<element id="bracket_sum_status_label" transient="true" xsi:type="StringElement">
+				<max-length>1000</max-length>
+			</element>
+			<element id="set_status_bracket" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="open_next_bracket" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="payment_label" transient="true" xsi:type="StringElement">
+				<max-length>200</max-length>
+			</element>
+			<element id="bracket_sum_entitled_label" transient="true" xsi:type="StringElement">
+				<max-length>1000</max-length>
+			</element>
+			<element id="set_entitled_bracket" transient="true" xsi:type="BooleanElement">
+				<default>false</default>
+			</element>
+			<element id="bracket_sum" transient="true" xsi:type="NumberElement">
+				<precision>12</precision>
+			</element>
+		</dataset>
+		<dataset id="request_proposal_contact_person" usage="linked">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>REQUEST_PROPOSAL_CONTACT_PERSON</sql:table>
+				<sql:order>main_contact_person DESC</sql:order>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<key>id_contact_person</key>
+			<link initial-occurs="1">
+				<elements>id_request_proposal</elements>
+				<ref-dataset>default</ref-dataset>
+				<ref-elements>id_request_proposal</ref-elements>
+			</link>
+			<element id="id_contact_person" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="contact_person_first_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="contact_person_last_name" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="contact_person_mail" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="contact_person_phone_number" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>100</max-length>
+			</element>
+			<element id="main_contact_person" xsi:type="BooleanElement">
+				<sql:element>
+					<sql:datatype>SMALLINT</sql:datatype>
+				</sql:element>
+				<default>false</default>
+			</element>
+			<element id="id_request_proposal" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="id_contact_person_salutation" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<lookup>
+					<active/>
+					<dataset>gender</dataset>
+					<element>gender</element>
+					<match lookup-element="id_gender" local-element="id_contact_person_salutation"/>
+				</lookup>
+				<max-length>36</max-length>
+			</element>
+			<element id="id_contact_person_title" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<lookup>
+					<active/>
+					<dataset>ABK_GP_AKADEMISCHER_TITEL</dataset>
+					<element>bezeichnung</element>
+					<match lookup-element="id" local-element="id_contact_person_title"/>
+				</lookup>
+				<precision>12</precision>
+			</element>
+			<element id="rowNr" transient="true" xsi:type="NumberElement">
+				<calculation>
+					<expression><![CDATA[=$$ = this.row.number + 1;]]></expression>
+					<active/>
+				</calculation>
+				<precision>12</precision>
+			</element>
+			<element id="import_contact_data_to_target" transient="true" xsi:type="StringElement">
+				<max-length>100</max-length>
+			</element>
+			<element id="import_contact_data_from_source" transient="true" xsi:type="StringElement">
+				<max-length>150</max-length>
+			</element>
+		</dataset>
+		<dataset id="request_proposal_zgs" usage="linked">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>REQUEST_PROPOSAL_ZGS</sql:table>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<key>id_request_proposal;id_organisation</key>
+			<link delete-option="cascade">
+				<elements>id_request_proposal</elements>
+				<ref-dataset>default</ref-dataset>
+				<ref-elements>id_request_proposal</ref-elements>
+			</link>
+			<element id="id_request_proposal" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="id_organisation" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="selected" xsi:type="BooleanElement">
+				<sql:element>
+					<sql:datatype>SMALLINT</sql:datatype>
+				</sql:element>
+				<default>true</default>
+			</element>
+			<element id="STANDORT_ID" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>11</precision>
+			</element>
+		</dataset>
+		<dataset id="ERKLAERUNGEN" usage="linked">
+			<key>id</key>
+			<link delete-option="cascade">
+				<elements>FNR;FOERDERTYP_ID</elements>
+				<ref-dataset>default</ref-dataset>
+				<ref-elements>id_measure;FOERDERTYP_ID</ref-elements>
+			</link>
+			<element id="id" nullable="false" xsi:type="NumberElement">
+				<precision>12</precision>
+			</element>
+			<element id="bezeichnung" xsi:type="StringElement">
+				<max-length>200</max-length>
+			</element>
+			<element id="beschreibung" xsi:type="StringElement">
+				<max-length>4000</max-length>
+			</element>
+			<element id="display_order" nullable="false" xsi:type="NumberElement">
+				<precision>12</precision>
+			</element>
+			<element id="FNR" xsi:type="NumberElement">
+				<precision>12</precision>
+			</element>
+			<element id="FOERDERTYP_ID" xsi:type="NumberElement">
+				<precision>12</precision>
+			</element>
+			<element id="AUSWAHL" xsi:type="NumberElement">
+				<precision>12</precision>
+			</element>
+		</dataset>
+		<dataset id="REQUEST_PROPOSAL_MASTER_BONUS" usage="linked">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>REQUEST_PROPOSAL_MASTER_BONUS</sql:table>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<key>id_request_proposal</key>
+			<link delete-option="cascade" initial-occurs="1">
+				<elements>id_request_proposal</elements>
+				<ref-dataset>default</ref-dataset>
+				<ref-elements>id_request_proposal</ref-elements>
+			</link>
+			<element id="id_request_proposal" nullable="false" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>36</max-length>
+			</element>
+			<element id="id_chamber" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<lookup>
+					<active/>
+					<dataset>lookup_abk_mp_handwerkskammer</dataset>
+					<element>id</element>
+					<match lookup-element="id" local-element="id_chamber"/>
+				</lookup>
+				<precision>11</precision>
+			</element>
+			<element id="id_certificate" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<lookup>
+					<active/>
+					<dataset>lookup_abk_mp_handwerksgewerks</dataset>
+					<element>id</element>
+					<match lookup-element="id" local-element="id_certificate"/>
+				</lookup>
+				<precision>11</precision>
+			</element>
+			<element id="certificate_date" xsi:type="DateElement">
+				<sql:element>
+					<sql:datatype>DATETIME</sql:datatype>
+				</sql:element>
+				<validator>
+					<script><![CDATA[validateDateNotOlderThanInputMonthsMasterBonus($$,true,$status.value, 3);]]></script>
+				</validator>
+				<param name=".processPart">date</param>
+			</element>
+			<element id="chamber_name_outside_NRW" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>200</max-length>
+			</element>
+			<element id="chamber_certificate_headquarter" xsi:type="BooleanElement">
+				<sql:element>
+					<sql:datatype>SMALLINT</sql:datatype>
+				</sql:element>
+			</element>
+			<element id="certificate_name" transient="true" xsi:type="StringElement">
+				<lookup>
+					<active/>
+					<dataset>lookup_abk_mp_handwerksgewerks</dataset>
+					<element>bezeichnung</element>
+					<match lookup-element="id" local-element="id_certificate"/>
+				</lookup>
+				<max-length>200</max-length>
+			</element>
+		</dataset>
+		<dataset id="lookup_abk_mp_handwerkskammer" readonly="true" usage="lookup">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>ABK_MP_HANDWERKSKAMMER</sql:table>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<element id="id" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>11</precision>
+			</element>
+			<element id="bezeichnung" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>200</max-length>
+			</element>
+		</dataset>
+		<dataset id="lookup_abk_mp_handwerksgewerks" readonly="true" usage="lookup">
+			<sql:dataset>
+				<sql:type>mysql3</sql:type>
+				<sql:datasource>default</sql:datasource>
+				<sql:table>ABK_MP_HANDWERKSGEWERKS</sql:table>
+				<sql:select-before-update>false</sql:select-before-update>
+				<sql:select-after-update>false</sql:select-after-update>
+			</sql:dataset>
+			<element id="id" xsi:type="NumberElement">
+				<sql:element>
+					<sql:datatype>INTEGER</sql:datatype>
+				</sql:element>
+				<precision>11</precision>
+			</element>
+			<element id="bezeichnung" xsi:type="StringElement">
+				<sql:element>
+					<sql:datatype>VARCHAR</sql:datatype>
+				</sql:element>
+				<max-length>200</max-length>
+			</element>
+		</dataset>
+	</model:model>
+</form>
