@@ -1,0 +1,73 @@
+﻿/* Container */
+.form-container {
+    max-width: 860px;
+    margin: 24px auto;
+    padding: 16px;
+    background: var(--bg);
+    border-radius: var(--radius);
+}
+
+/* Stepper */
+.stepper {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.step {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    opacity: 0.6;
+}
+
+.step.is-active {
+    font-weight: 700;
+    opacity: 1;
+}
+
+/* Actions */
+.fs-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* Form fields */
+.f-field { margin-bottom: 12px; }
+
+.f-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.f-required { color: var(--error); }
+
+.f-input,
+.f-textarea,
+.f-select {
+    width: 100%;
+    padding: var(--pad);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.f-error {
+    color: var(--error);
+    margin-top: 6px;
+}
+
+/* Buttons (simple) */
+.btn {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+    cursor: pointer;
+}
+
+.btn-primary {
+    border-color: #222;
+}

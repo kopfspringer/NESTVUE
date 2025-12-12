@@ -1,0 +1,20 @@
+﻿:root {
+    --border: #d0d0d0;
+    --border-focus: #444;
+    --bg: #ffffff;
+    --error: #b00020;
+    --text: #111;
+    --radius: 8px;
+    --pad: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: #f6f6f6;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
